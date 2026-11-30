@@ -58,7 +58,7 @@ struct PricingEngineModuleCampaignApplicabilitiesListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "PricingEngineModuleCampaignApplicabilityDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct PricingEngineModuleCampaignApplicabilitiesListView: View {
         }
         .navigationTitle("Campaign Applicabilities")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    PricingEngineModuleCampaignApplicabilityDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             PricingEngineModuleCampaignApplicabilityFormView()
@@ -163,13 +160,13 @@ struct PricingEngineModuleCampaignApplicabilitiesListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CampaignApplicabilitiesDelete(path: .init(campaignId: Double(keys[0]) ?? 0, scope: { switch keys[1] {
+            let output = try await client.CampaignApplicabilitiesDelete(path: .init(campaignId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0, scope: { switch (keys.indices.contains(1) ? keys[1] : "") {
 case "Global": .Global
 case "SellerTier": .SellerTier
 case "Category": .Category
 case "Seller": .Seller
 default: .Global
-} }(), scopeId: Double(keys[2]) ?? 0))
+} }(), scopeId: Double((keys.indices.contains(2) ? keys[2] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

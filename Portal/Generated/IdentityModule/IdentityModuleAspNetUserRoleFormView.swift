@@ -61,9 +61,9 @@ struct IdentityModuleAspNetUserRoleFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserRolesUpdate(path: .init(userId: keys[0], roleId: keys[1]), body: .json(.init(value1: .init(
-                userId: keys[0],
-                roleId: keys[1]
+            let output = try await client.AspNetUserRolesUpdate(path: .init(userId: (keys.indices.contains(0) ? keys[0] : ""), roleId: (keys.indices.contains(1) ? keys[1] : "")), body: .json(.init(value1: .init(
+                userId: (keys.indices.contains(0) ? keys[0] : ""),
+                roleId: (keys.indices.contains(1) ? keys[1] : "")
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -82,7 +82,7 @@ struct IdentityModuleAspNetUserRoleFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserRolesGetItem(path: .init(userId: keys[0], roleId: keys[1]))
+            let output = try await client.AspNetUserRolesGetItem(path: .init(userId: (keys.indices.contains(0) ? keys[0] : ""), roleId: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             userId = item.userId ?? ""

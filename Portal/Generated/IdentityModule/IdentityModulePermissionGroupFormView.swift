@@ -63,8 +63,8 @@ default: .Portal
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PermissionGroupsUpdate(path: .init(name: keys[0]), body: .json(.init(value1: .init(
-                name: keys[0],
+            let output = try await client.PermissionGroupsUpdate(path: .init(name: (keys.indices.contains(0) ? keys[0] : "")), body: .json(.init(value1: .init(
+                name: (keys.indices.contains(0) ? keys[0] : ""),
                 description: description,
                 kind: .init(value1: { switch kind {
 case "Portal": .Portal
@@ -91,7 +91,7 @@ default: .Portal
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PermissionGroupsGetItem(path: .init(name: keys[0]))
+            let output = try await client.PermissionGroupsGetItem(path: .init(name: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             name = item.name ?? ""

@@ -56,8 +56,8 @@ struct PricingEngineModuleCategoryCommissionOverrideFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoryCommissionOverridesUpdate(path: .init(id: Double(keys[0]) ?? 0), body: .json(.init(
-                id: Double(keys[0]) ?? 0,
+            let output = try await client.CategoryCommissionOverridesUpdate(path: .init(id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 categoryId: Double(categoryId) ?? 0,
                 commissionModelId: Double(commissionModelId) ?? 0,
                 effectiveDate: effectiveDate
@@ -79,7 +79,7 @@ struct PricingEngineModuleCategoryCommissionOverrideFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoryCommissionOverridesGetItem(path: .init(id: Double(keys[0]) ?? 0))
+            let output = try await client.CategoryCommissionOverridesGetItem(path: .init(id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             categoryId = PortalNumber.integer(item.categoryId)

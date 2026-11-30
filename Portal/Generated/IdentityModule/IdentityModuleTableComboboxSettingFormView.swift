@@ -58,8 +58,8 @@ struct IdentityModuleTableComboboxSettingFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.TableComboboxSettingsUpdate(path: .init(tableName: keys[0]), body: .json(.init(value1: .init(
-                tableName: keys[0],
+            let output = try await client.TableComboboxSettingsUpdate(path: .init(tableName: (keys.indices.contains(0) ? keys[0] : "")), body: .json(.init(value1: .init(
+                tableName: (keys.indices.contains(0) ? keys[0] : ""),
                 idColumn: idColumn,
                 textColumns: textColumns,
                 stringFormat: stringFormat
@@ -81,7 +81,7 @@ struct IdentityModuleTableComboboxSettingFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.TableComboboxSettingsGetItem(path: .init(tableName: keys[0]))
+            let output = try await client.TableComboboxSettingsGetItem(path: .init(tableName: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             tableName = item.tableName ?? ""

@@ -48,7 +48,7 @@ struct ProductCatalogModuleProductVariantDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductVariantsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.ProductVariantsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -104,7 +104,7 @@ struct ProductCatalogModuleProductVariantDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductVariantsDelete(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.ProductVariantsDelete(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

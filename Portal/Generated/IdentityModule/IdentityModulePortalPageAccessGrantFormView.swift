@@ -76,7 +76,7 @@ default: .System
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PortalPageAccessGrantsUpdate(path: .init(permissionGroupName: keys[0], portalPageDefinitionKey: keys[1], pageAction: .init(value1: { switch keys[2] {
+            let output = try await client.PortalPageAccessGrantsUpdate(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), portalPageDefinitionKey: (keys.indices.contains(1) ? keys[1] : ""), pageAction: .init(value1: { switch (keys.indices.contains(2) ? keys[2] : "") {
 case "List": .List
 case "Detail": .Detail
 case "Insert": .Insert
@@ -84,9 +84,9 @@ case "Update": .Update
 case "Delete": .Delete
 default: .List
 } }())), body: .json(.init(value1: .init(
-                permissionGroupName: keys[0],
-                portalPageDefinitionKey: keys[1],
-                pageAction: .init(value1: { switch keys[2] {
+                permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""),
+                portalPageDefinitionKey: (keys.indices.contains(1) ? keys[1] : ""),
+                pageAction: .init(value1: { switch (keys.indices.contains(2) ? keys[2] : "") {
 case "List": .List
 case "Detail": .Detail
 case "Insert": .Insert
@@ -119,7 +119,7 @@ default: .System
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PortalPageAccessGrantsGetItem(path: .init(permissionGroupName: keys[0], portalPageDefinitionKey: keys[1], pageAction: .init(value1: { switch keys[2] {
+            let output = try await client.PortalPageAccessGrantsGetItem(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), portalPageDefinitionKey: (keys.indices.contains(1) ? keys[1] : ""), pageAction: .init(value1: { switch (keys.indices.contains(2) ? keys[2] : "") {
 case "List": .List
 case "Detail": .Detail
 case "Insert": .Insert

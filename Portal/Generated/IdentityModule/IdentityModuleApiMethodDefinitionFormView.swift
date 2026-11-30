@@ -74,8 +74,8 @@ default: .Get
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodDefinitionsUpdate(path: .init(key: keys[0]), body: .json(.init(value1: .init(
-                key: keys[0],
+            let output = try await client.ApiMethodDefinitionsUpdate(path: .init(key: (keys.indices.contains(0) ? keys[0] : "")), body: .json(.init(value1: .init(
+                key: (keys.indices.contains(0) ? keys[0] : ""),
                 moduleName: moduleName,
                 modelName: modelName,
                 httpMethod: .init(value1: { switch httpMethod {
@@ -107,7 +107,7 @@ default: .Get
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodDefinitionsGetItem(path: .init(key: keys[0]))
+            let output = try await client.ApiMethodDefinitionsGetItem(path: .init(key: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             key = item.key ?? ""

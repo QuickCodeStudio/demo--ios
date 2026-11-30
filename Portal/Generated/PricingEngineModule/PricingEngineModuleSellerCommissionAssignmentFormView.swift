@@ -55,8 +55,8 @@ struct PricingEngineModuleSellerCommissionAssignmentFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerCommissionAssignmentsUpdate(path: .init(sellerId: Double(keys[0]) ?? 0), body: .json(.init(
-                sellerId: Double(keys[0]) ?? 0,
+            let output = try await client.SellerCommissionAssignmentsUpdate(path: .init(sellerId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                sellerId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 commissionModelId: Double(commissionModelId) ?? 0,
                 effectiveDate: effectiveDate
             )))
@@ -77,7 +77,7 @@ struct PricingEngineModuleSellerCommissionAssignmentFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerCommissionAssignmentsGetItem(path: .init(sellerId: Double(keys[0]) ?? 0))
+            let output = try await client.SellerCommissionAssignmentsGetItem(path: .init(sellerId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             sellerId = PortalNumber.integer(item.sellerId)

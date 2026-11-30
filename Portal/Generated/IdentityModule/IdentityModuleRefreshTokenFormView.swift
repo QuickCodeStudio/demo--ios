@@ -63,8 +63,8 @@ struct IdentityModuleRefreshTokenFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.RefreshTokensUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(value1: .init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.RefreshTokensUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(value1: .init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 userId: userId,
                 token: token,
                 expiryDate: expiryDate,
@@ -88,7 +88,7 @@ struct IdentityModuleRefreshTokenFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.RefreshTokensGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.RefreshTokensGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             userId = item.userId ?? ""

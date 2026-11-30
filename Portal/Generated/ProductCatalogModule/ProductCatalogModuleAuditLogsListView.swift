@@ -39,7 +39,7 @@ struct ProductCatalogModuleAuditLogsListView: View {
                     EmptyState(title: "No records", actionTitle: "Try again") { Task { await load() } }
                 } else {
                     ForEach(shown) { row in
-                                    NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                    NavigationLink(value: QcScreenRoute(name: "ProductCatalogModuleAuditLogDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                 }
                 }
                 PortalListPager(
@@ -73,9 +73,6 @@ struct ProductCatalogModuleAuditLogsListView: View {
         }
         .navigationTitle("Audit Logs")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    ProductCatalogModuleAuditLogDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalShellChrome()
         .task { await load() }
     }

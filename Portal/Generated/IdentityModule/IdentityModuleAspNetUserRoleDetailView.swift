@@ -48,7 +48,7 @@ struct IdentityModuleAspNetUserRoleDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserRolesGetItem(path: .init(userId: keys[0], roleId: keys[1]))
+            let output = try await client.AspNetUserRolesGetItem(path: .init(userId: (keys.indices.contains(0) ? keys[0] : ""), roleId: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -100,7 +100,7 @@ struct IdentityModuleAspNetUserRoleDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserRolesDelete(path: .init(userId: keys[0], roleId: keys[1]))
+            let output = try await client.AspNetUserRolesDelete(path: .init(userId: (keys.indices.contains(0) ? keys[0] : ""), roleId: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

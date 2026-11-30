@@ -58,7 +58,7 @@ struct IdentityModuleModulesListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleModuleDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleModulesListView: View {
         }
         .navigationTitle("Modules")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleModuleDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleModuleFormView()
@@ -162,7 +159,7 @@ struct IdentityModuleModulesListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ModulesDelete(path: .init(name: keys[0]))
+            let output = try await client.ModulesDelete(path: .init(name: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

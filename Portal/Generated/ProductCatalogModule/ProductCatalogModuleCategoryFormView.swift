@@ -68,8 +68,8 @@ struct ProductCatalogModuleCategoryFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoriesUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.CategoriesUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 parentCategoryId: Int32(parentCategoryId) ?? 0,
                 name: name,
                 slug: slug,
@@ -95,7 +95,7 @@ struct ProductCatalogModuleCategoryFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoriesGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.CategoriesGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             parentCategoryId = PortalNumber.integer(item.parentCategoryId)

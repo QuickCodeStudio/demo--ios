@@ -58,7 +58,7 @@ struct IdentityModulePortalPageAccessGrantsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModulePortalPageAccessGrantDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModulePortalPageAccessGrantsListView: View {
         }
         .navigationTitle("Portal Page Access Grants")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModulePortalPageAccessGrantDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModulePortalPageAccessGrantFormView()
@@ -165,7 +162,7 @@ struct IdentityModulePortalPageAccessGrantsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PortalPageAccessGrantsDelete(path: .init(permissionGroupName: keys[0], portalPageDefinitionKey: keys[1], pageAction: .init(value1: { switch keys[2] {
+            let output = try await client.PortalPageAccessGrantsDelete(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), portalPageDefinitionKey: (keys.indices.contains(1) ? keys[1] : ""), pageAction: .init(value1: { switch (keys.indices.contains(2) ? keys[2] : "") {
 case "List": .List
 case "Detail": .Detail
 case "Insert": .Insert

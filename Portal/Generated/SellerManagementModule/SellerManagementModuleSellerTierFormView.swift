@@ -56,8 +56,8 @@ struct SellerManagementModuleSellerTierFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerTiersUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(value1: .init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.SellerTiersUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(value1: .init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 name: name,
                 minSalesVolume: Double(minSalesVolume) ?? 0,
                 benefitsDescription: benefitsDescription
@@ -79,7 +79,7 @@ struct SellerManagementModuleSellerTierFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerTiersGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.SellerTiersGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             name = item.name ?? ""

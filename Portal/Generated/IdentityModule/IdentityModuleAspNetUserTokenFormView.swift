@@ -59,8 +59,8 @@ struct IdentityModuleAspNetUserTokenFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserTokensUpdate(path: .init(userId: keys[0]), body: .json(.init(value1: .init(
-                userId: keys[0],
+            let output = try await client.AspNetUserTokensUpdate(path: .init(userId: (keys.indices.contains(0) ? keys[0] : "")), body: .json(.init(value1: .init(
+                userId: (keys.indices.contains(0) ? keys[0] : ""),
                 loginProvider: loginProvider,
                 name: name,
                 value: value
@@ -82,7 +82,7 @@ struct IdentityModuleAspNetUserTokenFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserTokensGetItem(path: .init(userId: keys[0]))
+            let output = try await client.AspNetUserTokensGetItem(path: .init(userId: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             userId = item.userId ?? ""

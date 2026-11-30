@@ -56,9 +56,9 @@ struct IdentityModuleModelFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ModelsUpdate(path: .init(name: keys[0], moduleName: keys[1]), body: .json(.init(value1: .init(
-                name: keys[0],
-                moduleName: keys[1],
+            let output = try await client.ModelsUpdate(path: .init(name: (keys.indices.contains(0) ? keys[0] : ""), moduleName: (keys.indices.contains(1) ? keys[1] : "")), body: .json(.init(value1: .init(
+                name: (keys.indices.contains(0) ? keys[0] : ""),
+                moduleName: (keys.indices.contains(1) ? keys[1] : ""),
                 description: description
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
@@ -78,7 +78,7 @@ struct IdentityModuleModelFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ModelsGetItem(path: .init(name: keys[0], moduleName: keys[1]))
+            let output = try await client.ModelsGetItem(path: .init(name: (keys.indices.contains(0) ? keys[0] : ""), moduleName: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             name = item.name ?? ""

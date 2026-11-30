@@ -30,6 +30,11 @@ enum AppShellContent {
     }
 
     @ViewBuilder
+    static func routedPage(_ route: QcScreenRoute) -> some View {
+        ContentUnavailableView("Screen unavailable", systemImage: "rectangle.dashed", description: Text(route.name))
+    }
+
+    @ViewBuilder
     static func managerPage(_ kind: PortalManagerKind) -> some View {
         switch kind {
         case .apiKeys:

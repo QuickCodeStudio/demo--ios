@@ -58,7 +58,7 @@ struct IdentityModuleAspNetUserLoginsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleAspNetUserLoginDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleAspNetUserLoginsListView: View {
         }
         .navigationTitle("Asp Net User Logins")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleAspNetUserLoginDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleAspNetUserLoginFormView()
@@ -164,7 +161,7 @@ struct IdentityModuleAspNetUserLoginsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserLoginsDelete(path: .init(loginProvider: keys[0], providerKey: keys[1]))
+            let output = try await client.AspNetUserLoginsDelete(path: .init(loginProvider: (keys.indices.contains(0) ? keys[0] : ""), providerKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

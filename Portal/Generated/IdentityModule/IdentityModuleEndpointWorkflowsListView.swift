@@ -58,7 +58,7 @@ struct IdentityModuleEndpointWorkflowsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleEndpointWorkflowDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleEndpointWorkflowsListView: View {
         }
         .navigationTitle("Endpoint Workflows")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleEndpointWorkflowDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleEndpointWorkflowFormView()
@@ -169,7 +166,7 @@ struct IdentityModuleEndpointWorkflowsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.EndpointWorkflowsDelete(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.EndpointWorkflowsDelete(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

@@ -48,7 +48,7 @@ struct IdentityModuleApiMethodAccessGrantDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodAccessGrantsGetItem(path: .init(permissionGroupName: keys[0], apiMethodDefinitionKey: keys[1]))
+            let output = try await client.ApiMethodAccessGrantsGetItem(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -102,7 +102,7 @@ struct IdentityModuleApiMethodAccessGrantDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodAccessGrantsDelete(path: .init(permissionGroupName: keys[0], apiMethodDefinitionKey: keys[1]))
+            let output = try await client.ApiMethodAccessGrantsDelete(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

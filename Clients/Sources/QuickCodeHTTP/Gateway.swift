@@ -172,14 +172,20 @@ public struct APIFailure: Error, LocalizedError, Sendable {
 
     public static func reading(status: Int, payload: UndocumentedPayload, login: Bool = false) async -> APIFailure {
         if login, status == 401 { return APIFailure(status: 401, message: "Email or password is incorrect.") }
-        if login, status == 403 { return APIFailure(status: 403, message: "Confirm your email before signing in.") }
         let data: Data?
         if let body = payload.body {
             data = try? await Data(collecting: body, upTo: 65_536)
         } else {
             data = nil
         }
-        return from(status: status, detail: problemText(data))
+        let detail = problemText(data)
+        if login, status == 403 {
+            if let detail, !detail.isEmpty, detail != "Forbidden", !isTechnicalDetail(detail) {
+                return APIFailure(status: 403, message: detail)
+            }
+            return APIFailure(status: 403, message: "Confirm your email before signing in.")
+        }
+        return from(status: status, detail: detail)
     }
 
     private static func problemText(_ data: Data?) -> String? {

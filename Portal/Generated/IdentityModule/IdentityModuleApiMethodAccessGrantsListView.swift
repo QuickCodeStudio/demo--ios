@@ -58,7 +58,7 @@ struct IdentityModuleApiMethodAccessGrantsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleApiMethodAccessGrantDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleApiMethodAccessGrantsListView: View {
         }
         .navigationTitle("Api Method Access Grants")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleApiMethodAccessGrantDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleApiMethodAccessGrantFormView()
@@ -164,7 +161,7 @@ struct IdentityModuleApiMethodAccessGrantsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodAccessGrantsDelete(path: .init(permissionGroupName: keys[0], apiMethodDefinitionKey: keys[1]))
+            let output = try await client.ApiMethodAccessGrantsDelete(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

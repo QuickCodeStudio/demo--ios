@@ -64,7 +64,7 @@ struct SellerManagementModuleSellerDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellersGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.SellersGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -87,7 +87,7 @@ struct SellerManagementModuleSellerDetailView: View {
                 )
             row = await PortalRefEnricher.enrich(loaded, module: "seller-management-module", session: session)
             do {
-                let relatedOutput = try await client.SellerBankAccountsGetBySellerId(path: .init(sellerBankAccountSellerId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.SellerBankAccountsGetBySellerId(path: .init(sellerBankAccountSellerId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related0 = relatedItems.map { item in
@@ -114,7 +114,7 @@ struct SellerManagementModuleSellerDetailView: View {
                 related0 = []
             }
             do {
-                let relatedOutput = try await client.SellerDocumentsGetBySellerId(path: .init(sellerDocumentSellerId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.SellerDocumentsGetBySellerId(path: .init(sellerDocumentSellerId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related1 = relatedItems.map { item in
@@ -139,7 +139,7 @@ struct SellerManagementModuleSellerDetailView: View {
                 related1 = []
             }
             do {
-                let relatedOutput = try await client.SellerPerformanceReviewsGetBySellerId(path: .init(sellerPerformanceReviewSellerId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.SellerPerformanceReviewsGetBySellerId(path: .init(sellerPerformanceReviewSellerId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related2 = relatedItems.map { item in
@@ -164,7 +164,7 @@ struct SellerManagementModuleSellerDetailView: View {
                 related2 = []
             }
             do {
-                let relatedOutput = try await client.StoresGetBySellerId(query: .init(storeSellerId: Int32(keys[0]) ?? 0))
+                let relatedOutput = try await client.StoresGetBySellerId(query: .init(storeSellerId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = [try relatedOk.body.json]
                     related3 = relatedItems.map { item in
@@ -224,7 +224,7 @@ struct SellerManagementModuleSellerDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellersDelete(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.SellersDelete(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

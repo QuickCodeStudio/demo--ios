@@ -58,7 +58,7 @@ struct IdentityModuleKafkaEventsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleKafkaEventDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleKafkaEventsListView: View {
         }
         .navigationTitle("Kafka Events")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleKafkaEventDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleKafkaEventFormView()
@@ -163,7 +160,7 @@ struct IdentityModuleKafkaEventsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.KafkaEventsDelete(path: .init(topicName: keys[0]))
+            let output = try await client.KafkaEventsDelete(path: .init(topicName: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

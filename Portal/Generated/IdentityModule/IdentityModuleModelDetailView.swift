@@ -48,7 +48,7 @@ struct IdentityModuleModelDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ModelsGetItem(path: .init(name: keys[0], moduleName: keys[1]))
+            let output = try await client.ModelsGetItem(path: .init(name: (keys.indices.contains(0) ? keys[0] : ""), moduleName: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -101,7 +101,7 @@ struct IdentityModuleModelDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ModelsDelete(path: .init(name: keys[0], moduleName: keys[1]))
+            let output = try await client.ModelsDelete(path: .init(name: (keys.indices.contains(0) ? keys[0] : ""), moduleName: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

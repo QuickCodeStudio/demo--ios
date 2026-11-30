@@ -62,8 +62,8 @@ struct SellerManagementModuleSellerPerformanceReviewFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerPerformanceReviewsUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(value1: .init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.SellerPerformanceReviewsUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(value1: .init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 sellerId: Int32(sellerId) ?? 0,
                 reviewerId: Int32(reviewerId) ?? 0,
                 rating: Int32(rating) ?? 0,
@@ -87,7 +87,7 @@ struct SellerManagementModuleSellerPerformanceReviewFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerPerformanceReviewsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.SellerPerformanceReviewsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             sellerId = item.sellerId.map { PortalNumber.integer($0) } ?? ""

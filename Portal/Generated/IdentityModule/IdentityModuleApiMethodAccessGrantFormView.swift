@@ -66,9 +66,9 @@ default: .System
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodAccessGrantsUpdate(path: .init(permissionGroupName: keys[0], apiMethodDefinitionKey: keys[1]), body: .json(.init(value1: .init(
-                permissionGroupName: keys[0],
-                apiMethodDefinitionKey: keys[1],
+            let output = try await client.ApiMethodAccessGrantsUpdate(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : "")), body: .json(.init(value1: .init(
+                permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""),
+                apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : ""),
                 modifiedBy: .init(value1: { switch modifiedBy {
 case "System": .System
 case "User": .User
@@ -94,7 +94,7 @@ default: .System
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ApiMethodAccessGrantsGetItem(path: .init(permissionGroupName: keys[0], apiMethodDefinitionKey: keys[1]))
+            let output = try await client.ApiMethodAccessGrantsGetItem(path: .init(permissionGroupName: (keys.indices.contains(0) ? keys[0] : ""), apiMethodDefinitionKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             permissionGroupName = item.permissionGroupName ?? ""

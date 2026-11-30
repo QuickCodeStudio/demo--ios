@@ -56,8 +56,8 @@ struct PricingEngineModuleCommissionModelFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CommissionModelsUpdate(path: .init(id: Double(keys[0]) ?? 0), body: .json(.init(
-                id: Double(keys[0]) ?? 0,
+            let output = try await client.CommissionModelsUpdate(path: .init(id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 name: name,
                 isActive: isActive,
                 description: description
@@ -79,7 +79,7 @@ struct PricingEngineModuleCommissionModelFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CommissionModelsGetItem(path: .init(id: Double(keys[0]) ?? 0))
+            let output = try await client.CommissionModelsGetItem(path: .init(id: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             name = item.name

@@ -55,8 +55,8 @@ struct IdentityModuleKafkaEventFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.KafkaEventsUpdate(path: .init(topicName: keys[0]), body: .json(.init(value1: .init(
-                topicName: keys[0],
+            let output = try await client.KafkaEventsUpdate(path: .init(topicName: (keys.indices.contains(0) ? keys[0] : "")), body: .json(.init(value1: .init(
+                topicName: (keys.indices.contains(0) ? keys[0] : ""),
                 apiMethodDefinitionKey: apiMethodDefinitionKey,
                 isActive: isActive
             ))))
@@ -77,7 +77,7 @@ struct IdentityModuleKafkaEventFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.KafkaEventsGetItem(path: .init(topicName: keys[0]))
+            let output = try await client.KafkaEventsGetItem(path: .init(topicName: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             topicName = item.topicName ?? ""

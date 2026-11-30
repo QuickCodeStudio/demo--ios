@@ -80,8 +80,8 @@ struct FinanceSettlementModuleCommissionEntryFormView: View {
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CommissionEntriesUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.CommissionEntriesUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 orderId: Int32(orderId) ?? 0,
                 orderItemId: Int32(orderItemId) ?? 0,
                 sellerId: Int32(sellerId) ?? 0,
@@ -111,7 +111,7 @@ struct FinanceSettlementModuleCommissionEntryFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CommissionEntriesGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.CommissionEntriesGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             orderId = item.orderId.map { PortalNumber.integer($0) } ?? ""

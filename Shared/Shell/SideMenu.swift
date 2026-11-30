@@ -122,7 +122,35 @@ struct SideMenu: View {
                 // Center with the search field below (same column width).
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.top, column ? 4 : 3)
-                .padding(.bottom, column ? 14 : 10)
+                .padding(.bottom, 4)
+
+            VStack(spacing: 4) {
+                Text(ShellCopy.projectName)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Brand.text(colorScheme))
+                    .lineLimit(1)
+                if !currentApplicationName(session).isEmpty {
+                    HStack(spacing: 6) {
+                        Text(currentApplicationName(session))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Brand.text(colorScheme))
+                            .lineLimit(1)
+                        if canSwitchApplication(session) {
+                            Button {
+                                session.groupChoiceOpen = true
+                            } label: {
+                                Image(systemName: "rectangle.2.swap")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(Brand.action)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Switch application")
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, column ? 10 : 8)
 
             PortalSearchField(
                 placeholder: usesFlatMenu || module == nil ? "Search" : "Search pages",
@@ -474,6 +502,18 @@ private struct MenuFillButtonStyle: ButtonStyle {
     }
 }
 
+@MainActor
+private func currentApplicationName(_ session: SessionStore) -> String {
+    let chosen = session.isGuest ? "" : session.activeApplication.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !chosen.isEmpty { return chosen }
+    return AppShellContent.guestApplication.trimmingCharacters(in: .whitespacesAndNewlines)
+}
+
+@MainActor
+private func canSwitchApplication(_ session: SessionStore) -> Bool {
+    AppShellContent.combinesApplications && !session.isGuest && session.applicationGroups.count > 1
+}
+
 struct SettingsSheet: View {
     @Environment(SessionStore.self) private var session
     @Environment(\.colorScheme) private var colorScheme
@@ -495,6 +535,37 @@ struct SettingsSheet: View {
                         }
                     }
                     Spacer(minLength: 0)
+                }
+
+                if !currentApplicationName(session).isEmpty {
+                    HStack(spacing: 12) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Application")
+                                .font(.caption2.weight(.bold))
+                                .tracking(0.6)
+                                .foregroundStyle(Brand.muted(colorScheme))
+                            Text(currentApplicationName(session))
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(Brand.text(colorScheme))
+                        }
+                        Spacer(minLength: 0)
+                        if canSwitchApplication(session) {
+                            Button {
+                                dismiss()
+                                session.groupChoiceOpen = true
+                            } label: {
+                                Image(systemName: "rectangle.2.swap")
+                                    .font(.body.weight(.semibold))
+                                    .foregroundStyle(Brand.action)
+                                    .frame(width: 32, height: 32)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Switch application")
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
 
                 VStack(spacing: 8) {
@@ -528,15 +599,6 @@ struct SettingsSheet: View {
                             .buttonStyle(.plain)
                         }
                     } else {
-                        if AppShellContent.combinesApplications, session.applicationGroups.count > 1 {
-                            Button {
-                                dismiss()
-                                session.groupChoiceOpen = true
-                            } label: {
-                                settingsRow(title: "Switch application", symbol: "rectangle.2.swap", showsChevron: false)
-                            }
-                            .buttonStyle(.plain)
-                        }
                         Button {
                             dismiss()
                             session.signOut()

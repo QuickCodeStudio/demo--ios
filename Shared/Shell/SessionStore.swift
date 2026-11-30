@@ -24,6 +24,8 @@ final class SessionStore {
     var applicationGroups: [AppMembership] = []
     /// Combined product app asks which application to continue as.
     var groupChoiceOpen = false
+    /// Set after a successful role switch so the shell can toast the new role.
+    var switchNotice: String?
     private var confirmedGroup = false
     var name = ""
     var email = ""
@@ -385,14 +387,30 @@ final class SessionStore {
         confirmedGroup = true
         groupChoiceOpen = false
         readGroups(offerChoice: false)
+        switchNotice = Self.switchNotice(for: name, in: applicationGroups)
+    }
+
+    private static func switchNotice(for name: String, in groups: [AppMembership]) -> String {
+        let match = groups.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }
+        let role = match?.name ?? name
+        let application = match?.application.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if application.isEmpty { return "Role changed to \(role)" }
+        return "Role changed to \(role) · \(application)"
     }
 
     private func readGroups(offerChoice: Bool) {
         let groups = Self.memberships(in: token).filter { $0.kind == "application" }
-        if !groups.isEmpty { applicationGroups = groups }
-        if offerChoice, AppShellContent.combinesApplications, applicationGroups.count > 1, !confirmedGroup {
-            groupChoiceOpen = true
+        applicationGroups = groups
+        guard offerChoice, AppShellContent.combinesApplications, !confirmedGroup else { return }
+        guard groups.count > 1 else {
+            groupChoiceOpen = false
+            if let only = groups.first, only.name.caseInsensitiveCompare(permissionGroup) != .orderedSame {
+                let name = only.name
+                Task { try? await switchGroup(to: name) }
+            }
+            return
         }
+        groupChoiceOpen = true
     }
 
     func collectionData(module: String, model: String) async throws -> Data {

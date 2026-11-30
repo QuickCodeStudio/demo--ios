@@ -52,7 +52,7 @@ struct ProductCatalogModuleCategoryDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoriesGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.CategoriesGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -75,7 +75,7 @@ struct ProductCatalogModuleCategoryDetailView: View {
                 )
             row = await PortalRefEnricher.enrich(loaded, module: "product-catalog-module", session: session)
             do {
-                let relatedOutput = try await client.ProductCategoriesGetByCategoryId(query: .init(productCategoryCategoryId: Double(keys[0]) ?? 0, pageNumber: Double(1), pageSize: Double(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.ProductCategoriesGetByCategoryId(query: .init(productCategoryCategoryId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0, pageNumber: Double(1), pageSize: Double(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related0 = relatedItems.map { item in
@@ -132,7 +132,7 @@ struct ProductCatalogModuleCategoryDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CategoriesDelete(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.CategoriesDelete(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

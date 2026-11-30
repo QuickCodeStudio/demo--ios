@@ -91,8 +91,8 @@ default: .Draft
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductsUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.ProductsUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 sellerId: Int32(sellerId) ?? 0,
                 brandId: Int32(brandId) ?? 0,
                 primaryCategoryId: Int32(primaryCategoryId) ?? 0,
@@ -130,7 +130,7 @@ default: .Draft
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.ProductsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             sellerId = PortalNumber.integer(item.sellerId)

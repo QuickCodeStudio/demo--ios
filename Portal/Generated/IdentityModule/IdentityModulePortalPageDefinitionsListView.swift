@@ -58,7 +58,7 @@ struct IdentityModulePortalPageDefinitionsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModulePortalPageDefinitionDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModulePortalPageDefinitionsListView: View {
         }
         .navigationTitle("Portal Page Definitions")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModulePortalPageDefinitionDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModulePortalPageDefinitionFormView()
@@ -165,7 +162,7 @@ struct IdentityModulePortalPageDefinitionsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PortalPageDefinitionsDelete(path: .init(key: keys[0]))
+            let output = try await client.PortalPageDefinitionsDelete(path: .init(key: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

@@ -62,22 +62,22 @@ default: .Global
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CampaignApplicabilitiesUpdate(path: .init(campaignId: Double(keys[0]) ?? 0, scope: { switch keys[1] {
+            let output = try await client.CampaignApplicabilitiesUpdate(path: .init(campaignId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0, scope: { switch (keys.indices.contains(1) ? keys[1] : "") {
 case "Global": .Global
 case "SellerTier": .SellerTier
 case "Category": .Category
 case "Seller": .Seller
 default: .Global
-} }(), scopeId: Double(keys[2]) ?? 0), body: .json(.init(
-                campaignId: Double(keys[0]) ?? 0,
-                scope: { switch keys[1] {
+} }(), scopeId: Double((keys.indices.contains(2) ? keys[2] : "")) ?? 0), body: .json(.init(
+                campaignId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
+                scope: { switch (keys.indices.contains(1) ? keys[1] : "") {
 case "Global": .Global
 case "SellerTier": .SellerTier
 case "Category": .Category
 case "Seller": .Seller
 default: .Global
 } }(),
-                scopeId: Double(keys[2]) ?? 0
+                scopeId: Double((keys.indices.contains(2) ? keys[2] : "")) ?? 0
             )))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -96,13 +96,13 @@ default: .Global
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.CampaignApplicabilitiesGetItem(path: .init(campaignId: Double(keys[0]) ?? 0, scope: { switch keys[1] {
+            let output = try await client.CampaignApplicabilitiesGetItem(path: .init(campaignId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0, scope: { switch (keys.indices.contains(1) ? keys[1] : "") {
 case "Global": .Global
 case "SellerTier": .SellerTier
 case "Category": .Category
 case "Seller": .Seller
 default: .Global
-} }(), scopeId: Double(keys[2]) ?? 0))
+} }(), scopeId: Double((keys.indices.contains(2) ? keys[2] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             campaignId = PortalNumber.integer(item.campaignId)

@@ -66,8 +66,8 @@ struct FinanceSettlementModulePayoutPeriodFormView: View {
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PayoutPeriodsUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.PayoutPeriodsUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 periodName: periodName,
                 startDate: startDate,
                 endDate: endDate,
@@ -92,7 +92,7 @@ struct FinanceSettlementModulePayoutPeriodFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.PayoutPeriodsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.PayoutPeriodsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             periodName = item.periodName ?? ""

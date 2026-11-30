@@ -36,7 +36,7 @@ struct SellerManagementModuleAuditLogDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AuditLogsGetItem(path: .init(id: keys[0]))
+            let output = try await client.AuditLogsGetItem(path: .init(id: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(

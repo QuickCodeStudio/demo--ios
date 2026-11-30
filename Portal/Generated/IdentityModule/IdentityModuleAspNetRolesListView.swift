@@ -58,7 +58,7 @@ struct IdentityModuleAspNetRolesListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "IdentityModuleAspNetRoleDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct IdentityModuleAspNetRolesListView: View {
         }
         .navigationTitle("Asp Net Roles")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    IdentityModuleAspNetRoleDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             IdentityModuleAspNetRoleFormView()
@@ -163,7 +160,7 @@ struct IdentityModuleAspNetRolesListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetRolesDelete(path: .init(id: keys[0]))
+            let output = try await client.AspNetRolesDelete(path: .init(id: (keys.indices.contains(0) ? keys[0] : "")))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

@@ -64,7 +64,7 @@ struct OrderManagementModuleOrderDetailView: View {
     private func load() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.OrdersGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.OrdersGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             let loaded = GatewayRow(
@@ -87,7 +87,7 @@ struct OrderManagementModuleOrderDetailView: View {
                 )
             row = await PortalRefEnricher.enrich(loaded, module: "order-management-module", session: session)
             do {
-                let relatedOutput = try await client.OrderItemsGetByOrderId(path: .init(orderItemOrderId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.OrderItemsGetByOrderId(path: .init(orderItemOrderId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related0 = relatedItems.map { item in
@@ -114,7 +114,7 @@ struct OrderManagementModuleOrderDetailView: View {
                 related0 = []
             }
             do {
-                let relatedOutput = try await client.OrderStatusHistoriesGetByOrderId(path: .init(orderStatusHistoryOrderId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.OrderStatusHistoriesGetByOrderId(path: .init(orderStatusHistoryOrderId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related1 = relatedItems.map { item in
@@ -139,7 +139,7 @@ struct OrderManagementModuleOrderDetailView: View {
                 related1 = []
             }
             do {
-                let relatedOutput = try await client.ReturnRequestsGetByOrderId(path: .init(returnRequestOrderId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.ReturnRequestsGetByOrderId(path: .init(returnRequestOrderId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related2 = relatedItems.map { item in
@@ -164,7 +164,7 @@ struct OrderManagementModuleOrderDetailView: View {
                 related2 = []
             }
             do {
-                let relatedOutput = try await client.ShipmentsGetByOrderId(path: .init(shipmentOrderId: Int32(keys[0]) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
+                let relatedOutput = try await client.ShipmentsGetByOrderId(path: .init(shipmentOrderId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), query: .init(pageNumber: Int32(1), pageSize: Int32(ShellMetrics.listPageSize)))
                 if case .ok(let relatedOk) = relatedOutput {
                     let relatedItems = try relatedOk.body.json
                     related3 = relatedItems.map { item in
@@ -224,7 +224,7 @@ struct OrderManagementModuleOrderDetailView: View {
     private func remove() async {
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.OrdersDelete(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.OrdersDelete(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             dismiss()

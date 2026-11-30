@@ -90,8 +90,8 @@ struct FinanceSettlementModuleSellerPayoutFormView: View {
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerPayoutsUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.SellerPayoutsUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 sellerId: Int32(sellerId) ?? 0,
                 payoutPeriodId: Int32(payoutPeriodId) ?? 0,
                 totalEarnings: Double(totalEarnings) ?? 0,
@@ -124,7 +124,7 @@ struct FinanceSettlementModuleSellerPayoutFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerPayoutsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.SellerPayoutsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             sellerId = item.sellerId.map { PortalNumber.integer($0) } ?? ""

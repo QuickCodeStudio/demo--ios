@@ -58,7 +58,7 @@ struct ProductCatalogModuleProductVariantAttributesListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "ProductCatalogModuleProductVariantAttributeDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct ProductCatalogModuleProductVariantAttributesListView: View {
         }
         .navigationTitle("Product Variant Attributes")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    ProductCatalogModuleProductVariantAttributeDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             ProductCatalogModuleProductVariantAttributeFormView()
@@ -162,7 +159,7 @@ struct ProductCatalogModuleProductVariantAttributesListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductVariantAttributesDelete(path: .init(variantId: Int32(keys[0]) ?? 0, attributeValueId: Int32(keys[1]) ?? 0))
+            let output = try await client.ProductVariantAttributesDelete(path: .init(variantId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0, attributeValueId: Int32((keys.indices.contains(1) ? keys[1] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

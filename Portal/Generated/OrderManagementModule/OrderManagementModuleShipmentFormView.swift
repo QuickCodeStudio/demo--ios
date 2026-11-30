@@ -71,8 +71,8 @@ default: .Pending
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ShipmentsUpdate(path: .init(id: Int32(keys[0]) ?? 0), body: .json(.init(value1: .init(
-                id: Int32(keys[0]) ?? 0,
+            let output = try await client.ShipmentsUpdate(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0), body: .json(.init(value1: .init(
+                id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
                 orderId: Int32(orderId) ?? 0,
                 shippingMethodId: Int32(shippingMethodId) ?? 0,
                 trackingNumber: trackingNumber,
@@ -103,7 +103,7 @@ default: .Pending
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ShipmentsGetItem(path: .init(id: Int32(keys[0]) ?? 0))
+            let output = try await client.ShipmentsGetItem(path: .init(id: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             orderId = item.orderId.map { PortalNumber.integer($0) } ?? ""

@@ -58,7 +58,7 @@ struct PricingEngineModuleSellerCommissionAssignmentsListView: View {
                                             confirmDelete = true
                                         }
                                     ) {
-                                        NavigationLink(value: row.keys) { rowCard(row) }.buttonStyle(.plain)
+                                        NavigationLink(value: QcScreenRoute(name: "PricingEngineModuleSellerCommissionAssignmentDetail", keys: row.keys)) { rowCard(row) }.buttonStyle(.plain)
                                     }
                                 }
                 }
@@ -93,9 +93,6 @@ struct PricingEngineModuleSellerCommissionAssignmentsListView: View {
         }
         .navigationTitle("Seller Commission Assignments")
         .navigationBarTitleDisplayMode(.large)
-                .navigationDestination(for: [String].self) { keys in
-                    PricingEngineModuleSellerCommissionAssignmentDetailView(keys: keys).environment(\.shellIsNavigationRoot, false)
-                }
         .portalSafeRail(listSafeRailActions)
         .navigationDestination(isPresented: $creating) {
             PricingEngineModuleSellerCommissionAssignmentFormView()
@@ -163,7 +160,7 @@ struct PricingEngineModuleSellerCommissionAssignmentsListView: View {
         guard let keys = deleteKeys else { return }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.SellerCommissionAssignmentsDelete(path: .init(sellerId: Double(keys[0]) ?? 0))
+            let output = try await client.SellerCommissionAssignmentsDelete(path: .init(sellerId: Double((keys.indices.contains(0) ? keys[0] : "")) ?? 0))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             toast.show("Deleted")
             deleteKeys = nil

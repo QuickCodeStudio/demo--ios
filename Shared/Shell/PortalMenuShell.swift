@@ -179,6 +179,11 @@ struct PortalMenuView: View {
             guard AppShellContent.combinesApplications, !session.isGuest else { return }
             router.open(page: AppShellContent.homePage)
         }
+        .onChange(of: session.switchNotice) { _, notice in
+            guard let notice else { return }
+            toast.show(notice)
+            session.switchNotice = nil
+        }
         .sheet(isPresented: Binding(
             get: { session.groupChoiceOpen },
             set: { session.groupChoiceOpen = $0 }
@@ -288,7 +293,8 @@ struct PortalMenuView: View {
             return menus.pages.filter(access.allowsMenu)
         }
         guard AppShellContent.combinesApplications else { return menus.pages }
-        let application = session.isGuest ? AppShellContent.guestApplication : session.activeApplication
+        let chosen = session.isGuest ? "" : session.activeApplication
+        let application = chosen.isEmpty ? AppShellContent.guestApplication : chosen
         if application.isEmpty { return menus.pages }
         return menus.pages.filter {
             $0.application.isEmpty || $0.application.caseInsensitiveCompare(application) == .orderedSame
@@ -324,6 +330,10 @@ struct PortalMenuView: View {
                 // Keep navigation chrome automatic so Duo can host symbol toolbar items
                 // in the shared vertical bar (hidden chrome left an empty frosted strip).
                 .toolbarBackgroundVisibility(.automatic, for: .navigationBar)
+                .navigationDestination(for: QcScreenRoute.self) { route in
+                    AppShellContent.routedPage(route)
+                        .environment(\.shellIsNavigationRoot, false)
+                }
         }
         .id(pageKey)
         // Duo zeroes the leading safe area when the status bar is trailing — keep titles/content off the hard edge.

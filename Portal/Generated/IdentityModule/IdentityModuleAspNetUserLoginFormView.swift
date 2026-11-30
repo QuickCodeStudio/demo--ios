@@ -58,9 +58,9 @@ struct IdentityModuleAspNetUserLoginFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserLoginsUpdate(path: .init(loginProvider: keys[0], providerKey: keys[1]), body: .json(.init(value1: .init(
-                loginProvider: keys[0],
-                providerKey: keys[1],
+            let output = try await client.AspNetUserLoginsUpdate(path: .init(loginProvider: (keys.indices.contains(0) ? keys[0] : ""), providerKey: (keys.indices.contains(1) ? keys[1] : "")), body: .json(.init(value1: .init(
+                loginProvider: (keys.indices.contains(0) ? keys[0] : ""),
+                providerKey: (keys.indices.contains(1) ? keys[1] : ""),
                 providerDisplayName: providerDisplayName,
                 userId: userId
             ))))
@@ -81,7 +81,7 @@ struct IdentityModuleAspNetUserLoginFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.AspNetUserLoginsGetItem(path: .init(loginProvider: keys[0], providerKey: keys[1]))
+            let output = try await client.AspNetUserLoginsGetItem(path: .init(loginProvider: (keys.indices.contains(0) ? keys[0] : ""), providerKey: (keys.indices.contains(1) ? keys[1] : "")))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             loginProvider = item.loginProvider ?? ""

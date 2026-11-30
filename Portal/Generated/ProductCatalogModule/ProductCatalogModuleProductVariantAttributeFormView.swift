@@ -61,9 +61,9 @@ struct ProductCatalogModuleProductVariantAttributeFormView: View {
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductVariantAttributesUpdate(path: .init(variantId: Int32(keys[0]) ?? 0, attributeValueId: Int32(keys[1]) ?? 0), body: .json(.init(
-                variantId: Int32(keys[0]) ?? 0,
-                attributeValueId: Int32(keys[1]) ?? 0
+            let output = try await client.ProductVariantAttributesUpdate(path: .init(variantId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0, attributeValueId: Int32((keys.indices.contains(1) ? keys[1] : "")) ?? 0), body: .json(.init(
+                variantId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0,
+                attributeValueId: Int32((keys.indices.contains(1) ? keys[1] : "")) ?? 0
             )))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -82,7 +82,7 @@ struct ProductCatalogModuleProductVariantAttributeFormView: View {
         }
         do {
             let client = makeClient(authorizer: SessionAuthorizer(session: session))
-            let output = try await client.ProductVariantAttributesGetItem(path: .init(variantId: Int32(keys[0]) ?? 0, attributeValueId: Int32(keys[1]) ?? 0))
+            let output = try await client.ProductVariantAttributesGetItem(path: .init(variantId: Int32((keys.indices.contains(0) ? keys[0] : "")) ?? 0, attributeValueId: Int32((keys.indices.contains(1) ? keys[1] : "")) ?? 0))
             guard case .ok(let ok) = output else { throw APIFailure.from(status: 0) }
             let item = try ok.body.json
             variantId = PortalNumber.integer(item.variantId)

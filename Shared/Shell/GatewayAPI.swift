@@ -16,12 +16,18 @@ enum GatewayRows {
         let records: [Any]
         var total: Int?
         if let page = json as? [String: Any] {
-            records = page["items"] as? [Any] ?? page["value"] as? [Any] ?? []
+            if let items = page["items"] as? [Any] {
+                records = items
+            } else if let value = page["value"] as? [Any] {
+                records = value
+            } else if page["totalCount"] != nil || page["total"] != nil {
+                records = []
+            } else {
+                records = [page]
+            }
             total = page["totalCount"] as? Int ?? page["total"] as? Int
         } else if let list = json as? [Any] {
             records = list
-        } else if let one = json as? [String: Any] {
-            records = [one]
         } else {
             records = []
         }

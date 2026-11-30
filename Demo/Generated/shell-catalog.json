@@ -1,0 +1,1446 @@
+{
+  "groupApplications": {
+    "Platform Admin": "Marketplace Admin",
+    "Seller": "Seller Portal",
+    "Buyer": "Customer site"
+  },
+  "pages": [
+    {
+      "id": "FinanceSettlementModule.FinanceSettlementModulePayouts",
+      "title": "Payouts",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "FinanceSettlementModule",
+      "model": "SellerPayouts",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "FinanceSettlementModule.FinanceSettlementModuleCommissionEntries",
+      "title": "Commission entries",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "FinanceSettlementModule",
+      "model": "CommissionEntries",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "FinanceSettlementModule.FinanceSettlementModuleLedger",
+      "title": "Ledger",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "FinanceSettlementModule",
+      "model": "TransactionLedgers",
+      "application": "Seller Portal"
+    },
+    {
+      "id": "FinanceSettlementModule.FinanceSettlementModulePayoutPeriods",
+      "title": "Payout periods",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "FinanceSettlementModule",
+      "model": "PayoutPeriods",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "OrderManagementModule.OrderManagementModuleMyOrders",
+      "title": "My orders",
+      "symbol": "list.bullet.rectangle",
+      "group": "Browse",
+      "module": "OrderManagementModule",
+      "model": "Orders",
+      "application": "Customer site"
+    },
+    {
+      "id": "OrderManagementModule.OrderManagementModuleAllOrders",
+      "title": "All orders",
+      "symbol": "list.bullet.rectangle.fill",
+      "group": "Browse",
+      "module": "OrderManagementModule",
+      "model": "Orders",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "OrderManagementModule.OrderManagementModuleSellerOrders",
+      "title": "Seller orders",
+      "symbol": "list.bullet.rectangle",
+      "group": "Browse",
+      "module": "OrderManagementModule",
+      "model": "Orders",
+      "application": "Seller Portal"
+    },
+    {
+      "id": "OrderManagementModule.OrderManagementModuleCheckout",
+      "title": "Checkout",
+      "symbol": "cart",
+      "group": "Browse",
+      "module": "OrderManagementModule",
+      "model": "ShippingMethods",
+      "application": "Customer site"
+    },
+    {
+      "id": "OrderManagementModule.OrderManagementModuleReturns",
+      "title": "Returns",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "OrderManagementModule",
+      "model": "ReturnRequests",
+      "application": "Seller Portal"
+    },
+    {
+      "id": "PricingEngineModule.PricingEngineModuleCommissionModels",
+      "title": "Commission models",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "PricingEngineModule",
+      "model": "CommissionModels",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "PricingEngineModule.PricingEngineModuleCampaigns",
+      "title": "Campaigns",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "PricingEngineModule",
+      "model": "PromotionalCampaigns",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleShop",
+      "title": "Shop",
+      "symbol": "shippingbox",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Products",
+      "application": "Customer site"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleProducts",
+      "title": "Products",
+      "symbol": "shippingbox",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Products",
+      "application": "Customer site"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleSellerProducts",
+      "title": "Seller products",
+      "symbol": "shippingbox",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Products",
+      "application": "Seller Portal"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleProductApproval",
+      "title": "Product approval",
+      "symbol": "shippingbox",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Products",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleBrands",
+      "title": "Brands",
+      "symbol": "seal",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Brands",
+      "application": "Customer site"
+    },
+    {
+      "id": "ProductCatalogModule.ProductCatalogModuleCategories",
+      "title": "Categories",
+      "symbol": "square.grid.2x2",
+      "group": "Browse",
+      "module": "ProductCatalogModule",
+      "model": "Categories",
+      "application": "Customer site"
+    },
+    {
+      "id": "SellerManagementModule.SellerManagementModuleSellers",
+      "title": "Sellers",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "SellerManagementModule",
+      "model": "Sellers",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "SellerManagementModule.SellerManagementModuleStore",
+      "title": "Store",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "SellerManagementModule",
+      "model": "Stores",
+      "application": "Seller Portal"
+    },
+    {
+      "id": "SellerManagementModule.SellerManagementModuleSellerDocuments",
+      "title": "Seller documents",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "SellerManagementModule",
+      "model": "SellerDocuments",
+      "application": "Marketplace Admin"
+    },
+    {
+      "id": "SellerManagementModule.SellerManagementModuleBankAccounts",
+      "title": "Bank accounts",
+      "symbol": "square.stack",
+      "group": "Browse",
+      "module": "SellerManagementModule",
+      "model": "SellerBankAccounts",
+      "application": "Seller Portal"
+    }
+  ],
+  "screens": [
+    {
+      "id": "FinanceSettlementModulePayouts",
+      "title": "Payouts",
+      "kind": "list",
+      "module": "FinanceSettlementModule",
+      "moduleKebab": "finance-settlement-module",
+      "model": "SellerPayouts",
+      "application": "Marketplace Admin",
+      "sort": "requestedDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "status",
+      "subtitleField": "totalEarnings",
+      "request": {
+        "method": "GET",
+        "path": "/api/finance-settlement-module/seller-payouts/get-pending-payouts",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Approve",
+          "confirm": true,
+          "confirmTitle": "Approve?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/finance-settlement-module/seller-payouts/approve/{sellerPayoutId}",
+            "pathParams": [
+              {
+                "name": "sellerPayoutId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "APPROVED",
+            "approvedDate": "Now"
+          }
+        },
+        {
+          "label": "Mark as paid",
+          "confirm": true,
+          "confirmTitle": "Mark as paid?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/finance-settlement-module/seller-payouts/mark-as-paid/{sellerPayoutId}",
+            "pathParams": [
+              {
+                "name": "sellerPayoutId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "PAID",
+            "paidDate": "Now"
+          }
+        }
+      ]
+    },
+    {
+      "id": "FinanceSettlementModuleLedger",
+      "title": "Ledger",
+      "kind": "list",
+      "module": "FinanceSettlementModule",
+      "moduleKebab": "finance-settlement-module",
+      "model": "TransactionLedgers",
+      "application": "Seller Portal",
+      "sort": "transactionDate",
+      "groupBy": "transactionType",
+      "face": "",
+      "detail": "",
+      "titleField": "transactionType",
+      "subtitleField": "amount",
+      "request": {
+        "method": "GET",
+        "path": "/api/finance-settlement-module/transaction-ledgers/get-by-seller-id",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "FinanceSettlementModulePayoutPeriods",
+      "title": "Payout periods",
+      "kind": "list",
+      "module": "FinanceSettlementModule",
+      "moduleKebab": "finance-settlement-module",
+      "model": "PayoutPeriods",
+      "application": "Marketplace Admin",
+      "sort": "startDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "periodName",
+      "subtitleField": "isClosed",
+      "request": {
+        "method": "GET",
+        "path": "/api/finance-settlement-module/payout-periods/get-open-period",
+        "pathParams": [],
+        "page": false,
+        "pageQuery": "",
+        "sizeQuery": "",
+        "list": false
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Close period",
+          "confirm": true,
+          "confirmTitle": "Close period?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/finance-settlement-module/payout-periods/close-period/{payoutPeriodId}",
+            "pathParams": [
+              {
+                "name": "payoutPeriodId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "isClosed": "true",
+            "closedDate": "Now"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OrderManagementModuleMyOrders",
+      "title": "My orders",
+      "kind": "list",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "Orders",
+      "application": "Customer site",
+      "sort": "orderDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "OrderManagementModuleOrder",
+      "titleField": "orderNumber",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/orders/get-by-customer-id/{orderCustomerId}",
+        "pathParams": [
+          {
+            "name": "orderCustomerId",
+            "source": "session",
+            "session": "customerId"
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [
+        "orderNumber"
+      ],
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "OrderManagementModuleAllOrders",
+      "title": "All orders",
+      "kind": "list",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "Orders",
+      "application": "Marketplace Admin",
+      "sort": "orderDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "OrderManagementModuleOrder",
+      "titleField": "orderNumber",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/orders/get-by-customer-id/{orderCustomerId}",
+        "pathParams": [
+          {
+            "name": "orderCustomerId",
+            "source": "picker"
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "picker": {
+        "title": "C U S T O M E R_I D",
+        "valueField": "customerId",
+        "labelField": "customerId",
+        "request": {
+          "method": "GET",
+          "path": "/api/order-management-module/orders",
+          "pathParams": [],
+          "page": true,
+          "pageQuery": "page",
+          "sizeQuery": "size",
+          "list": true
+        }
+      },
+      "keys": [
+        "orderNumber"
+      ],
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "OrderManagementModuleSellerOrders",
+      "title": "Seller orders",
+      "kind": "list",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "Orders",
+      "application": "Seller Portal",
+      "sort": "orderDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "OrderManagementModuleOrder",
+      "titleField": "orderNumber",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/orders/get-by-seller-id/{orderSellerId}",
+        "pathParams": [
+          {
+            "name": "orderSellerId",
+            "source": "session",
+            "session": "sellerId"
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [
+        "orderNumber"
+      ],
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "OrderManagementModuleOrder",
+      "title": "Order",
+      "kind": "detail",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "Orders",
+      "application": "Customer site",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "orderNumber",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/orders/get-by-order-number/{orderOrderNumber}",
+        "pathParams": [
+          {
+            "name": "orderOrderNumber",
+            "source": "key",
+            "index": 0
+          }
+        ],
+        "page": false,
+        "pageQuery": "",
+        "sizeQuery": "",
+        "list": false
+      },
+      "related": [
+        {
+          "title": "Items",
+          "request": {
+            "method": "GET",
+            "path": "/api/order-management-module/order-items/get-by-order-id/{orderItemOrderId}",
+            "pathParams": [
+              {
+                "name": "orderItemOrderId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": true,
+            "pageQuery": "pageNumber",
+            "sizeQuery": "pageSize",
+            "list": true
+          }
+        }
+      ],
+      "actions": [
+        {
+          "label": "Cancel order",
+          "confirm": true,
+          "confirmTitle": "Cancel order?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/order-management-module/orders/cancel-order/{orderId}",
+            "pathParams": [
+              {
+                "name": "orderId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "CANCELLED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OrderManagementModuleCheckout",
+      "title": "Checkout",
+      "kind": "list",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "ShippingMethods",
+      "application": "Customer site",
+      "sort": "cost",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/shipping-methods/get-active",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "OrderManagementModuleShipment",
+      "title": "Shipment",
+      "kind": "detail",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "Shipments",
+      "application": "Seller Portal",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "trackingNumber",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/shipments/get-by-order-id/{shipmentOrderId}",
+        "pathParams": [
+          {
+            "name": "shipmentOrderId",
+            "source": "key",
+            "index": 0
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Mark as shipped",
+          "confirm": true,
+          "confirmTitle": "Mark as shipped?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": true,
+          "into": "trackingNumber",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/order-management-module/shipments/mark-as-shipped/{shipmentId}",
+            "pathParams": [
+              {
+                "name": "shipmentId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "IN_TRANSIT",
+            "shippedDate": "Now"
+          }
+        },
+        {
+          "label": "Mark as delivered",
+          "confirm": true,
+          "confirmTitle": "Mark as delivered?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/order-management-module/shipments/mark-as-delivered/{shipmentId}",
+            "pathParams": [
+              {
+                "name": "shipmentId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "DELIVERED",
+            "deliveredDate": "Now"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OrderManagementModuleReturns",
+      "title": "Returns",
+      "kind": "list",
+      "module": "OrderManagementModule",
+      "moduleKebab": "order-management-module",
+      "model": "ReturnRequests",
+      "application": "Seller Portal",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "status",
+      "subtitleField": "requestedDate",
+      "request": {
+        "method": "GET",
+        "path": "/api/order-management-module/return-requests/get-pending-returns-by-seller/{ordersSellerId}",
+        "pathParams": [
+          {
+            "name": "ordersSellerId",
+            "source": "session",
+            "session": "sellerId"
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Approve",
+          "confirm": true,
+          "confirmTitle": "Approve?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/order-management-module/return-requests/approve/{returnRequestId}",
+            "pathParams": [
+              {
+                "name": "returnRequestId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "APPROVED",
+            "updatedDate": "Now"
+          }
+        },
+        {
+          "label": "Reject",
+          "confirm": true,
+          "confirmTitle": "Reject?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/order-management-module/return-requests/reject/{returnRequestId}",
+            "pathParams": [
+              {
+                "name": "returnRequestId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "REJECTED",
+            "updatedDate": "Now"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PricingEngineModuleCommissionModels",
+      "title": "Commission models",
+      "kind": "list",
+      "module": "PricingEngineModule",
+      "moduleKebab": "pricing-engine-module",
+      "model": "CommissionModels",
+      "application": "Marketplace Admin",
+      "sort": "name",
+      "groupBy": "",
+      "face": "",
+      "detail": "PricingEngineModuleCommissionRules",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "request": {
+        "method": "GET",
+        "path": "/api/pricing-engine-module/commission-models/get-active",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [],
+      "related": [],
+      "actions": [
+        {
+          "label": "Deactivate",
+          "confirm": true,
+          "confirmTitle": "Deactivate?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/pricing-engine-module/commission-models/deactivate/{commissionModelId}",
+            "pathParams": [
+              {
+                "name": "commissionModelId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "isActive": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PricingEngineModuleCommissionRules",
+      "title": "Commission rules",
+      "kind": "detail",
+      "module": "PricingEngineModule",
+      "moduleKebab": "pricing-engine-module",
+      "model": "CommissionRules",
+      "application": "Marketplace Admin",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "scope",
+      "subtitleField": "isActive",
+      "request": {
+        "method": "GET",
+        "path": "/api/pricing-engine-module/commission-rules/get-active-rules-by-model",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "PricingEngineModuleSellerCommission",
+      "title": "Seller commission",
+      "kind": "detail",
+      "module": "PricingEngineModule",
+      "moduleKebab": "pricing-engine-module",
+      "model": "SellerCommissionAssignments",
+      "application": "Marketplace Admin",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "sellerId",
+      "subtitleField": "effectiveDate",
+      "request": {
+        "method": "GET",
+        "path": "/api/pricing-engine-module/seller-commission-assignments/get-by-seller-id",
+        "pathParams": [],
+        "page": false,
+        "pageQuery": "",
+        "sizeQuery": "",
+        "list": false
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "PricingEngineModuleCampaigns",
+      "title": "Campaigns",
+      "kind": "list",
+      "module": "PricingEngineModule",
+      "moduleKebab": "pricing-engine-module",
+      "model": "PromotionalCampaigns",
+      "application": "Marketplace Admin",
+      "sort": "startDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "request": {
+        "method": "GET",
+        "path": "/api/pricing-engine-module/promotional-campaigns/get-active-campaigns",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleShop",
+      "title": "Shop",
+      "kind": "feed",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Products",
+      "application": "Customer site",
+      "sort": "",
+      "groupBy": "",
+      "face": "storefront",
+      "detail": "ProductCatalogModuleProduct",
+      "titleField": "name",
+      "subtitleField": "status",
+      "imageField": "photo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/products/get-featured",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [],
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleProducts",
+      "title": "Products",
+      "kind": "list",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Products",
+      "application": "Customer site",
+      "sort": "name",
+      "groupBy": "",
+      "face": "storefront",
+      "detail": "ProductCatalogModuleProduct",
+      "titleField": "name",
+      "subtitleField": "status",
+      "imageField": "photo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/products/get-featured",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [],
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleProduct",
+      "title": "Product",
+      "kind": "detail",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Products",
+      "application": "Customer site",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "status",
+      "imageField": "photo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/products/get-by-sku",
+        "pathParams": [],
+        "page": false,
+        "pageQuery": "",
+        "sizeQuery": "",
+        "list": false
+      },
+      "related": [
+        {
+          "title": "Variants",
+          "request": {
+            "method": "GET",
+            "path": "/api/product-catalog-module/product-variants/get-active-by-product-id",
+            "pathParams": [],
+            "page": true,
+            "pageQuery": "pageNumber",
+            "sizeQuery": "pageSize",
+            "list": true
+          }
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleSellerProducts",
+      "title": "Seller products",
+      "kind": "list",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Products",
+      "application": "Seller Portal",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "status",
+      "imageField": "photo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/products/get-active-by-seller",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleProductApproval",
+      "title": "Product approval",
+      "kind": "list",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Products",
+      "application": "Marketplace Admin",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "status",
+      "imageField": "photo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/products/get-pending-approval",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Approve",
+          "confirm": true,
+          "confirmTitle": "Approve?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/product-catalog-module/products/approve/{productId}",
+            "pathParams": [
+              {
+                "name": "productId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "label": "Reject",
+          "confirm": true,
+          "confirmTitle": "Reject?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/product-catalog-module/products/reject/{productId}",
+            "pathParams": [
+              {
+                "name": "productId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "INACTIVE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ProductCatalogModuleBrands",
+      "title": "Brands",
+      "kind": "list",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Brands",
+      "application": "Customer site",
+      "sort": "name",
+      "groupBy": "",
+      "face": "storefront",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "imageField": "logo",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/brands/get-active",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "ProductCatalogModuleCategories",
+      "title": "Categories",
+      "kind": "list",
+      "module": "ProductCatalogModule",
+      "moduleKebab": "product-catalog-module",
+      "model": "Categories",
+      "application": "Customer site",
+      "sort": "",
+      "groupBy": "parentCategoryId",
+      "face": "storefront",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "imageField": "icon",
+      "request": {
+        "method": "GET",
+        "path": "/api/product-catalog-module/categories/get-active",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    },
+    {
+      "id": "SellerManagementModuleSellers",
+      "title": "Sellers",
+      "kind": "list",
+      "module": "SellerManagementModule",
+      "moduleKebab": "seller-management-module",
+      "model": "Sellers",
+      "application": "Marketplace Admin",
+      "sort": "joinedDate",
+      "groupBy": "",
+      "face": "",
+      "detail": "PricingEngineModuleSellerCommission",
+      "titleField": "companyName",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/seller-management-module/sellers/get-by-status/{sellerStatus}",
+        "pathParams": [
+          {
+            "name": "sellerStatus",
+            "source": "choice",
+            "choices": [
+              "PendingVerification",
+              "Active",
+              "Suspended",
+              "Rejected",
+              "Closed"
+            ]
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "keys": [],
+      "related": [],
+      "actions": [
+        {
+          "label": "Approve",
+          "confirm": true,
+          "confirmTitle": "Approve?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/sellers/approve/{sellerId}",
+            "pathParams": [
+              {
+                "name": "sellerId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "ACTIVE"
+          }
+        },
+        {
+          "label": "Suspend",
+          "confirm": true,
+          "confirmTitle": "Suspend?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/sellers/suspend/{sellerId}",
+            "pathParams": [
+              {
+                "name": "sellerId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "SUSPENDED"
+          }
+        },
+        {
+          "label": "Reject",
+          "confirm": true,
+          "confirmTitle": "Reject?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/sellers/reject/{sellerId}",
+            "pathParams": [
+              {
+                "name": "sellerId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "REJECTED"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SellerManagementModuleStore",
+      "title": "Store",
+      "kind": "list",
+      "module": "SellerManagementModule",
+      "moduleKebab": "seller-management-module",
+      "model": "Stores",
+      "application": "Seller Portal",
+      "sort": "name",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "name",
+      "subtitleField": "isActive",
+      "imageField": "logoUrl",
+      "request": {
+        "method": "GET",
+        "path": "/api/seller-management-module/stores/get-by-seller-id",
+        "pathParams": [],
+        "page": false,
+        "pageQuery": "",
+        "sizeQuery": "",
+        "list": false
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Update profile",
+          "confirm": true,
+          "confirmTitle": "Update profile?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/stores/update-profile/{storeId}",
+            "pathParams": [
+              {
+                "name": "storeId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {}
+        }
+      ]
+    },
+    {
+      "id": "SellerManagementModuleSellerDocuments",
+      "title": "Seller documents",
+      "kind": "list",
+      "module": "SellerManagementModule",
+      "moduleKebab": "seller-management-module",
+      "model": "SellerDocuments",
+      "application": "Marketplace Admin",
+      "sort": "",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "documentType",
+      "subtitleField": "status",
+      "request": {
+        "method": "GET",
+        "path": "/api/seller-management-module/seller-documents/get-pending-documents",
+        "pathParams": [],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": [
+        {
+          "label": "Verify",
+          "confirm": true,
+          "confirmTitle": "Verify?",
+          "confirmMessage": "Please confirm before continuing.",
+          "destructive": false,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/seller-documents/verify/{sellerDocumentId}",
+            "pathParams": [
+              {
+                "name": "sellerDocumentId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "VERIFIED",
+            "reviewedDate": "Now"
+          }
+        },
+        {
+          "label": "Reject",
+          "confirm": true,
+          "confirmTitle": "Reject?",
+          "confirmMessage": "This cannot be undone.",
+          "destructive": true,
+          "scan": false,
+          "into": "",
+          "request": {
+            "method": "PATCH",
+            "path": "/api/seller-management-module/seller-documents/reject/{sellerDocumentId}",
+            "pathParams": [
+              {
+                "name": "sellerDocumentId",
+                "source": "key",
+                "index": 0
+              }
+            ],
+            "page": false,
+            "pageQuery": "",
+            "sizeQuery": "",
+            "list": false
+          },
+          "body": {
+            "status": "REJECTED",
+            "reviewedDate": "Now"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SellerManagementModuleBankAccounts",
+      "title": "Bank accounts",
+      "kind": "list",
+      "module": "SellerManagementModule",
+      "moduleKebab": "seller-management-module",
+      "model": "SellerBankAccounts",
+      "application": "Seller Portal",
+      "sort": "bankName",
+      "groupBy": "",
+      "face": "",
+      "detail": "",
+      "titleField": "bankName",
+      "subtitleField": "isDefault",
+      "request": {
+        "method": "GET",
+        "path": "/api/seller-management-module/seller-bank-accounts/get-by-seller-id/{sellerBankAccountSellerId}",
+        "pathParams": [
+          {
+            "name": "sellerBankAccountSellerId",
+            "source": "session",
+            "session": "sellerId"
+          }
+        ],
+        "page": true,
+        "pageQuery": "pageNumber",
+        "sizeQuery": "pageSize",
+        "list": true
+      },
+      "related": [],
+      "actions": []
+    }
+  ]
+}
