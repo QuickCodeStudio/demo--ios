@@ -1,15 +1,38 @@
 import SwiftUI
+import QuickCodeHTTP
 
 @main
 struct DemoApp: App {
     /// Storefront: anonymous Public JWT (not Admin API key).
-    @State private var session = SessionStore(access: .password)
+    @State private var gate = AppGatewayGate(access: .password)
+
+    init() {
+        ClientHeaders.applicationName = ""
+    }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(session)
-                .portalShakeToReport()
+            ZStack {
+                if let session = gate.session {
+                    RootView()
+                        .environment(session)
+                        .environment(\.openGatewayPicker, gate.openPicker)
+                        .portalShakeToReport()
+                        .id(GatewayServer.url.absoluteString)
+                } else {
+                    Color.clear.ignoresSafeArea()
+                }
+
+                if gate.showingPicker {
+                    GatewayEndpointPicker(
+                        allowsDismissWithoutChange: gate.session != nil,
+                        onConfirm: gate.confirm,
+                        onCancel: gate.cancelPicker
+                    )
+                    .transition(.opacity)
+                    .zIndex(10)
+                }
+            }
         }
     }
 }

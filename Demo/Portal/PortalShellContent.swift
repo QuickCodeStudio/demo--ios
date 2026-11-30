@@ -23,7 +23,7 @@ enum AppShellContent {
     @ViewBuilder
     static func resourcePage(module: String, model: String, title: String) -> some View {
         // IosMobileGenerator rewrites ResourceListView → portalPage(...) when PortalPageMap exists.
-        portalPage(module: module, model: model, title: title)
+        ResourceListView(module: module, model: model, title: title)
     }
 
     @ViewBuilder

@@ -8,6 +8,8 @@
 	<string>$(LOCAL_GATEWAY_URL)</string>
 	<key>CloudGatewayURL</key>
 	<string>$(CLOUD_GATEWAY_URL)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan a QR code to send it to this screen.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

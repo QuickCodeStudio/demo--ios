@@ -35,33 +35,20 @@
 		5E8B1F0A2F00000200000001 /* Portal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Portal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5E8B1F0A2F00000200000040 /* Exceptions for "Demo" folder in "Demo" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Portal/PortalApp.swift,
-				Portal/PortalShellContent.swift,
-			);
-			target = 5E8B1F0A2F00000100000005 /* Demo */;
-		};
-		5E8B1F0A2F00000200000041 /* Exceptions for "Demo" folder in "Portal" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Shell/ProductShell.swift,
-				DemoApp.swift,
-			);
-			target = 5E8B1F0A2F00000200000005 /* Portal */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5E8B1F0A2F00000100000002 /* Demo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				5E8B1F0A2F00000200000040 /* Exceptions for "Demo" folder in "Demo" target */,
-				5E8B1F0A2F00000200000041 /* Exceptions for "Demo" folder in "Portal" target */,
-			);
 			path = Demo;
+			sourceTree = "<group>";
+		};
+		5E8B1F0A2F00000800000002 /* Portal */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Portal;
+			sourceTree = "<group>";
+		};
+		5E8B1F0A2F00000900000002 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -117,6 +104,8 @@
 			isa = PBXGroup;
 			children = (
 				5E8B1F0A2F00000100000002 /* Demo */,
+				5E8B1F0A2F00000800000002 /* Portal */,
+				5E8B1F0A2F00000900000002 /* Shared */,
 				5E8B1F0A2F00000100000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -138,6 +127,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				5E8B1F0A2F00000100000002 /* Demo */,
+				5E8B1F0A2F00000900000002 /* Shared */,
 			);
 			name = Demo;
 			packageProductDependencies = (
@@ -170,7 +160,8 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5E8B1F0A2F00000100000002 /* Demo */,
+				5E8B1F0A2F00000800000002 /* Portal */,
+				5E8B1F0A2F00000900000002 /* Shared */,
 			);
 			name = Portal;
 			packageProductDependencies = (
@@ -321,7 +312,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 76H2UC7NHU;
+				DEVELOPMENT_TEAM = YTA679K3B3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
@@ -354,7 +345,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 76H2UC7NHU;
+				DEVELOPMENT_TEAM = YTA679K3B3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
@@ -387,7 +378,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 76H2UC7NHU;
+				DEVELOPMENT_TEAM = YTA679K3B3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
@@ -420,7 +411,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 76H2UC7NHU;
+				DEVELOPMENT_TEAM = YTA679K3B3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;

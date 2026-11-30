@@ -223,7 +223,8 @@ struct GatewayEndpointPicker: View {
 }
 
 /// Hosts Debug gateway selection before creating `SessionStore` (clients bind URL at init).
-/// Picker is never forced on launch — open via double-tap on the QuickCode logo (Debug only).
+/// A physical device has no local Docker gateway, so Debug asks once until a choice is saved.
+/// Afterwards, double-tap the QuickCode logo to reopen the picker.
 @MainActor
 @Observable
 final class AppGatewayGate {
@@ -234,8 +235,14 @@ final class AppGatewayGate {
 
     init(access: SessionAccess = .password) {
         self.access = access
+        #if DEBUG && !targetEnvironment(simulator)
+        let needsChoice = !GatewayServer.hasSavedOverride
+        showingPicker = needsChoice
+        session = needsChoice ? nil : SessionStore(access: access)
+        #else
         showingPicker = false
         session = SessionStore(access: access)
+        #endif
     }
 
     func confirm(_ url: URL) {

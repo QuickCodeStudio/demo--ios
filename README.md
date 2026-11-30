@@ -1,11 +1,13 @@
 # Demo iOS (`demo--ios`)
 
-Product + Portal apps for QuickCode site **Demo**.
+Portal plus one product app on **Demo**. The product app starts as a guest storefront. After a password, the menu follows the active application group.
 
 ## Layout
 
-- `Demo/` — product (storefront) + shared shell
-- Portal target in the same Xcode project
+- `Demo/` — the product application. `Generated/` is replaced every generation. `Custom/` is kept.
+- Analysis applications share that one product target. Set CombineProductApps to false to emit one folder per application.
+- `Portal/` — portal target. `Generated/` is replaced every generation. `Custom/` is kept.
+- `Shared/` — shell and components, compiled into every target.
 - `Clients/` — Swift OpenAPI package (`openapi.json` per module; **no committed `GeneratedSources`**)
 - `ci_scripts/ci_post_clone.sh` — enables SPM OpenAPIGenerator on Xcode Cloud
 

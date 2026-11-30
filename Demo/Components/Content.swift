@@ -1,4 +1,6 @@
+import AVFoundation
 import SwiftUI
+import UIKit
 
 struct DetailTitle: View {
     let title: String
@@ -209,6 +211,7 @@ struct PortalDetailActionBar: View {
 struct PortalRelatedSection<Destination: View>: View {
     let title: String
     let rows: [GatewayRow]
+    var linksRows: Bool = true
     @ViewBuilder var destination: ([String]) -> Destination
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var size
@@ -229,36 +232,46 @@ struct PortalRelatedSection<Destination: View>: View {
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(rows) { row in
-                        NavigationLink {
-                            destination(row.keys)
-                        } label: {
-                            HStack(spacing: 12) {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(row.title.isEmpty ? "Item" : row.title)
-                                        .font(.body.weight(.semibold))
-                                        .foregroundStyle(Brand.text(colorScheme))
-                                        .lineLimit(2)
-                                    if !row.subtitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                                        Text(row.subtitle)
-                                            .font(.subheadline)
-                                            .foregroundStyle(Brand.muted(colorScheme))
-                                            .lineLimit(1)
-                                    }
-                                }
-                                Spacer(minLength: 0)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(Brand.muted(colorScheme).opacity(0.7))
+                        if linksRows {
+                            NavigationLink {
+                                destination(row.keys)
+                            } label: {
+                                relatedRow(row, showsChevron: true)
                             }
-                            .padding(.horizontal, size == .regular ? 18 : 14)
-                            .padding(.vertical, 14)
-                            .glassEffect(.regular.tint(Color.primary.opacity(0.02)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                            .buttonStyle(.plain)
+                        } else {
+                            relatedRow(row, showsChevron: false)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
             }
         }
+    }
+
+    private func relatedRow(_ row: GatewayRow, showsChevron: Bool) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(row.title.isEmpty ? "Item" : row.title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(Brand.text(colorScheme))
+                    .lineLimit(2)
+                if !row.subtitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text(row.subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(Brand.muted(colorScheme))
+                        .lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+            if showsChevron {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Brand.muted(colorScheme).opacity(0.7))
+            }
+        }
+        .padding(.horizontal, size == .regular ? 18 : 14)
+        .padding(.vertical, 14)
+        .glassEffect(.regular.tint(Color.primary.opacity(0.02)), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -468,6 +481,79 @@ struct PortalListPager: View {
         .disabled(!enabled || loading)
         .opacity(enabled && !loading ? 1 : 0.35)
         .accessibilityLabel(systemName.contains("left") ? "Previous page" : "Next page")
+    }
+}
+
+/// Reads one QR code and returns the text. A CTA with behavior scan presents this sheet.
+struct CodeScanSheet: View {
+    let onCode: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            CodeScanner(onCode: { code in
+                onCode(code)
+                dismiss()
+            })
+            .navigationTitle("Scan")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
+        }
+    }
+}
+
+private struct CodeScanner: UIViewControllerRepresentable {
+    let onCode: (String) -> Void
+
+    func makeUIViewController(context: Context) -> CodeScannerController {
+        let controller = CodeScannerController()
+        controller.onCode = onCode
+        return controller
+    }
+
+    func updateUIViewController(_ uiViewController: CodeScannerController, context: Context) {}
+}
+
+private final class CodeScannerController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
+    var onCode: ((String) -> Void)?
+    private let session = AVCaptureSession()
+    private var finished = false
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+        guard let device = AVCaptureDevice.default(for: .video),
+              let input = try? AVCaptureDeviceInput(device: device),
+              session.canAddInput(input) else { return }
+        session.addInput(input)
+        let output = AVCaptureMetadataOutput()
+        guard session.canAddOutput(output) else { return }
+        session.addOutput(output)
+        output.setMetadataObjectsDelegate(self, queue: .main)
+        output.metadataObjectTypes = [.qr]
+        let preview = AVCaptureVideoPreviewLayer(session: session)
+        preview.frame = view.bounds
+        preview.videoGravity = .resizeAspectFill
+        view.layer.addSublayer(preview)
+        session.startRunning()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        (view.layer.sublayers?.first { $0 is AVCaptureVideoPreviewLayer })?.frame = view.bounds
+    }
+
+    func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject], from connection: AVCaptureConnection) {
+        guard !finished,
+              let code = metadataObjects.compactMap({ $0 as? AVMetadataMachineReadableCodeObject }).first?.stringValue,
+              !code.isEmpty else { return }
+        finished = true
+        session.stopRunning()
+        onCode?(code)
     }
 }
 

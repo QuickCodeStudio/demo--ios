@@ -13,6 +13,10 @@ public enum ClientHeaders {
     public static let vendorIdField = "X-Vendor-Id"
     public static let platformField = "X-Client-Platform"
     public static let appField = "X-Client-App"
+    public static let applicationField = "X-QuickCode-Application"
+
+    /// Analysis application this binary belongs to. The app target sets it at launch.
+    nonisolated(unsafe) public static var applicationName = ""
     public static let versionField = "X-Client-Version"
 
     private static let clientIdAccount = "qc.clientId"
@@ -74,6 +78,9 @@ public enum ClientHeaders {
         request.setValue(platform, forHTTPHeaderField: platformField)
         request.setValue(app, forHTTPHeaderField: appField)
         request.setValue(version, forHTTPHeaderField: versionField)
+        if !applicationName.isEmpty {
+            request.setValue(applicationName, forHTTPHeaderField: applicationField)
+        }
     }
 
     public static func apply(to request: inout HTTPRequest) {
@@ -91,6 +98,9 @@ public enum ClientHeaders {
         }
         if let name = HTTPField.Name(versionField) {
             request.headerFields[name] = version
+        }
+        if !applicationName.isEmpty, let name = HTTPField.Name(applicationField) {
+            request.headerFields[name] = applicationName
         }
     }
 
