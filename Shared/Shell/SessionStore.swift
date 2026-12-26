@@ -24,19 +24,19 @@ final class SessionStore {
     var applicationGroups: [AppMembership] = []
     /// Combined product app asks which application to continue as.
     var groupChoiceOpen = false
+    /// Non-nil while switching roles so the shell can show a full-screen QuickCode transition.
+    var switchingToGroup: AppMembership?
     /// Set after a successful role switch so the shell can toast the new role.
     var switchNotice: String?
+    /// Set if a role switch fails after the sheet has closed.
+    var switchError: String?
     private var confirmedGroup = false
     var name = ""
     var email = ""
-    /// Buyer scope for Customer site screens (e.g. My orders → GET_BY_CUSTOMER_ID).
-    var customerId: Int32 = 481
-    /// Seller scope for Seller Portal screens (e.g. Seller orders → GET_BY_SELLER_ID).
-    var sellerId: Int32 = 1
-
     private var refreshToken: String?
     private var expiresAt: Date = .distantPast
     private var refreshTask: Task<Void, Error>?
+    private var membershipRefreshAttempted = false
     private let authorizer = SessionAuthorizer()
     /// Short-lived Public JWT for storefront; exchanged after password login.
     private var anonymousToken: String?
@@ -56,6 +56,19 @@ final class SessionStore {
     /// Storefront (non-Portal) may browse with a Public JWT before sign-in.
     private var usesStorefrontAnonymous: Bool {
         ClientHeaders.app != "portal"
+    }
+
+    private static func guestRole(_ role: String) -> Bool {
+        ["public", "guest", "anonymous"].contains(role.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
+    }
+
+    var hasGuestScreens: Bool {
+        let guest = AppShellContent.guestApplication
+        return AppShellContent.menuPages.contains { page in
+            let belongs = !AppShellContent.combinesApplications || guest.isEmpty || page.application.isEmpty
+                || page.application.caseInsensitiveCompare(guest) == .orderedSame
+            return belongs && (page.roles.isEmpty || page.roles.contains(where: Self.guestRole))
+        }
     }
 
     private var hasSignedInUser: Bool {
@@ -90,12 +103,6 @@ final class SessionStore {
             guard let key = KeychainStore.get("apiKey"), !key.isEmpty else { return }
             token = key
             name = KeychainStore.get("name") ?? "API key"
-            if let stored = KeychainStore.get("customerId"), let value = Int32(stored) {
-                customerId = value
-            }
-            if let stored = KeychainStore.get("sellerId"), let value = Int32(stored) {
-                sellerId = value
-            }
             return
         }
         if let storedAnon = KeychainStore.get("anonymousToken"), !storedAnon.isEmpty {
@@ -105,7 +112,7 @@ final class SessionStore {
         guard let access = KeychainStore.get("accessToken"),
               let storedRefresh = KeychainStore.get("refreshToken")
         else {
-            if usesStorefrontAnonymous {
+            if usesStorefrontAnonymous && hasGuestScreens {
                 _ = try? await ensureAnonymous()
             }
             return
@@ -123,13 +130,14 @@ final class SessionStore {
                 try await self.refresh()
             } catch {
                 clear()
-                if usesStorefrontAnonymous {
+                if usesStorefrontAnonymous && hasGuestScreens {
                     _ = try? await ensureAnonymous()
                 }
                 return
             }
         }
         await loadProfile()
+        await refreshMembershipsIfStale()
     }
 
     /// Mint / reuse anonymous Public JWT. Portal apps keep it only for post-login exchange.
@@ -335,9 +343,26 @@ final class SessionStore {
         try await refresh()
     }
 
+    /// Memberships are baked into the access token at login/refresh time, so a token
+    /// minted before application memberships were seeded (or by an older backend)
+    /// keeps `applicationGroups` at 0-1 forever and hides the switch button.
+    /// Refresh once per launch from the stored refresh token to pick up the current
+    /// memberships claim.
+    func refreshMembershipsIfStale() async {
+        guard AppShellContent.combinesApplications,
+              access == .password,
+              !isGuest,
+              !membershipRefreshAttempted,
+              refreshToken != nil,
+              applicationGroups.count <= 1
+        else { return }
+        membershipRefreshAttempted = true
+        try? await refresh()
+    }
+
     func signOut() {
         clear()
-        if usesStorefrontAnonymous {
+        if usesStorefrontAnonymous && hasGuestScreens {
             Task { _ = try? await ensureAnonymous() }
         }
     }
@@ -353,41 +378,57 @@ final class SessionStore {
 
     /// Replace the active application group without asking for the password again.
     func switchGroup(to name: String) async throws {
-        let root = GatewayServer.url.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-        guard let url = URL(string: root + "/api/auth/switch-group") else {
-            throw GatewayError(message: "The gateway address is missing.", status: 500)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["permissionGroupName": name])
-        applyAuth(to: &request)
-        let (data, response) = try await GatewayHTTP.session.data(for: request)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard (200..<300).contains(status),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let accessToken = (json["accessToken"] as? String) ?? (json["AccessToken"] as? String),
-              !accessToken.isEmpty
-        else {
-            let message = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
-            throw GatewayError(
-                message: message?.isEmpty == false ? message! : "That application is not available for this account.",
-                status: status
-            )
-        }
-        let nextRefresh = (json["refreshToken"] as? String) ?? (json["RefreshToken"] as? String) ?? refreshToken ?? ""
-        let expiresIn = (json["expiresIn"] as? Int) ?? (json["ExpiresIn"] as? Int) ?? 3600
-        token = accessToken
-        refreshToken = nextRefresh
-        expiresAt = Date().addingTimeInterval(TimeInterval(expiresIn))
-        permissionGroup = Self.permissionGroup(in: accessToken)
-        KeychainStore.set(accessToken, account: "accessToken")
-        if !nextRefresh.isEmpty { KeychainStore.set(nextRefresh, account: "refreshToken") }
-        KeychainStore.set(String(expiresAt.timeIntervalSince1970), account: "expiresAt")
-        confirmedGroup = true
+        let target = applicationGroups.first {
+            $0.name.caseInsensitiveCompare(name) == .orderedSame
+        } ?? AppMembership(name: name, kind: "application", application: "")
+        let started = Date()
         groupChoiceOpen = false
-        readGroups(offerChoice: false)
-        switchNotice = Self.switchNotice(for: name, in: applicationGroups)
+        switchingToGroup = target
+        do {
+            let root = GatewayServer.url.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            guard let url = URL(string: root + "/api/auth/switch-group") else {
+                throw GatewayError(message: "The gateway address is missing.", status: 500)
+            }
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: ["permissionGroupName": name])
+            applyAuth(to: &request)
+            let (data, response) = try await GatewayHTTP.session.data(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            guard (200..<300).contains(status),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let accessToken = (json["accessToken"] as? String) ?? (json["AccessToken"] as? String),
+                  !accessToken.isEmpty
+            else {
+                let message = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
+                throw GatewayError(
+                    message: message?.isEmpty == false ? message! : "That application is not available for this account.",
+                    status: status
+                )
+            }
+            let nextRefresh = (json["refreshToken"] as? String) ?? (json["RefreshToken"] as? String) ?? refreshToken ?? ""
+            let expiresIn = (json["expiresIn"] as? Int) ?? (json["ExpiresIn"] as? Int) ?? 3600
+            token = accessToken
+            refreshToken = nextRefresh
+            expiresAt = Date().addingTimeInterval(TimeInterval(expiresIn))
+            permissionGroup = Self.permissionGroup(in: accessToken)
+            KeychainStore.set(accessToken, account: "accessToken")
+            if !nextRefresh.isEmpty { KeychainStore.set(nextRefresh, account: "refreshToken") }
+            KeychainStore.set(String(expiresAt.timeIntervalSince1970), account: "expiresAt")
+            confirmedGroup = true
+            readGroups(offerChoice: false)
+            let elapsed = Date().timeIntervalSince(started)
+            let minimumDisplay = 1.25
+            if elapsed < minimumDisplay {
+                try? await Task.sleep(for: .seconds(minimumDisplay - elapsed))
+            }
+            switchingToGroup = nil
+            switchNotice = Self.switchNotice(for: name, in: applicationGroups)
+        } catch {
+            switchingToGroup = nil
+            throw error
+        }
     }
 
     private static func switchNotice(for name: String, in groups: [AppMembership]) -> String {
@@ -422,7 +463,42 @@ final class SessionStore {
     }
 
     /// Authenticated GET for an absolute gateway path (e.g. `/api/.../stats-hourly-...`).
+    // Screen roles control navigation. The API still enforces access on every request.
+    func canOpenScreen(roles: [String]) -> Bool {
+        if roles.isEmpty { return true }
+        let active = permissionGroup.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return roles.contains { role in
+            let name = role.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            if Self.guestRole(name) { return true }
+            return !isGuest && !active.isEmpty && name == active
+        }
+    }
+
+    func screenClaim(_ field: String) -> String {
+        let key = field.lowercased().replacingOccurrences(of: "_", with: "")
+        if access == .apiKey {
+            switch key {
+            case "customerid": return KeychainStore.get("customerId") ?? ""
+            case "sellerid": return KeychainStore.get("sellerId") ?? ""
+            default: return ""
+            }
+        }
+        guard let token, let claims = Self.jwtPayload(token) else { return "" }
+        guard let value = claims.first(where: {
+            $0.key.lowercased().replacingOccurrences(of: "_", with: "") == key
+        })?.value else { return "" }
+        return value as? String ?? (value as? NSNumber)?.stringValue ?? ""
+    }
+
+    private func checkScreenPath(_ path: String) throws {
+        let route = path.prefix { $0 != "?" }
+        guard !route.isEmpty, !route.contains("//"), !route.hasSuffix("/"), !route.contains("{") else {
+            throw GatewayError(message: "There is no record to show. Open it from a list, or ask your administrator to link your account.", status: 400)
+        }
+    }
+
     func pathData(_ path: String) async throws -> Data {
+        try checkScreenPath(path)
         let root = GatewayServer.url.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         let normalized = path.hasPrefix("/") ? path : "/" + path
         guard let url = URL(string: root + normalized) else {
@@ -432,7 +508,8 @@ final class SessionStore {
     }
 
     /// Authenticated JSON request for an absolute gateway path (POST/PUT/PATCH/DELETE).
-    func pathJSON(_ path: String, method: String, body: [String: Any]? = nil) async throws -> Data {
+    func pathJSON(_ path: String, method: String, body: [String: Any]? = nil, approval: String? = nil) async throws -> Data {
+        try checkScreenPath(path)
         let root = GatewayServer.url.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         let normalized = path.hasPrefix("/") ? path : "/" + path
         guard let url = URL(string: root + normalized) else {
@@ -443,6 +520,10 @@ final class SessionStore {
         if let body {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        }
+        if let approval {
+            let id = try await approve(request, policy: approval)
+            request.setValue(id, forHTTPHeaderField: "X-QC-Approval")
         }
         return try await authorizedData(request)
     }
@@ -626,6 +707,7 @@ final class SessionStore {
     }
 
     private func clear() {
+        QcMediaStore.pruneUnsaved()
         token = nil
         permissionGroup = ""
         applicationGroups = []

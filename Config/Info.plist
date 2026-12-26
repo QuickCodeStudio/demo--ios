@@ -8,8 +8,32 @@
 	<string>$(LOCAL_GATEWAY_URL)</string>
 	<key>CloudGatewayURL</key>
 	<string>$(CLOUD_GATEWAY_URL)</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Verify your identity before completing a protected action.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Scan a QR code to send it to this screen.</string>
+	<string>QuickCode uses the camera only when you tap Capture or Scan, for photos, QR codes, and document scans on this screen.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>QuickCode accesses your photo library only when you choose an existing image to attach or upload.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>QuickCode saves images to your library only when you explicitly choose Save.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>QuickCode uses the microphone only when you start a voice action, to convert your speech into text on this screen.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>QuickCode uses speech recognition only while a voice action is active, to turn what you say into text for this screen.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>QuickCode uses your location only when you tap Locate or open a map picker, to fill or show a place on this screen.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>QuickCode reads a contact only when you pick one on this screen, to fill name, phone, or email.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>QuickCode writes an event to your calendar only when you tap Add Event on this screen.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>QuickCode writes an event to your calendar only when you tap Add Event on this screen.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>QuickCode uses calendar access only when you add or review an event from this screen.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>QuickCode uses Bluetooth only when you scan nearby devices on this screen.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>QuickCode reads an NFC tag only when you tap Scan Tag on this screen.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

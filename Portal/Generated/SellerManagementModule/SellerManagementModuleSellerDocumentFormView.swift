@@ -15,6 +15,8 @@ struct SellerManagementModuleSellerDocumentFormView: View {
     @State private var uploadedDate = Date()
     @State private var reviewedDate = Date()
     @State private var rejectionReason = ""
+    @State private var reviewerSign = ""
+    @State private var docPhoto = ""
     @State private var busy = false
     @State private var failure: String?
 
@@ -34,6 +36,8 @@ struct SellerManagementModuleSellerDocumentFormView: View {
                     DateField(label: "uploaded Date", date: $uploadedDate)
                     DateField(label: "reviewed Date", date: $reviewedDate)
                     LongTextField(label: "rejection Reason", text: $rejectionReason)
+                    FieldLabel(label: "reviewer Sign") { TextField("reviewer Sign", text: $reviewerSign) }
+                    MediaUploadField(label: "doc Photo", kind: .image, text: $docPhoto)
                     if let failure {
                         Text(failure).foregroundStyle(.red)
                     }
@@ -74,7 +78,9 @@ default: .Pending
 } }()),
                 uploadedDate: uploadedDate,
                 reviewedDate: reviewedDate,
-                rejectionReason: rejectionReason
+                rejectionReason: rejectionReason,
+                reviewerSign: reviewerSign,
+                docPhoto: docPhoto
             ))))
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
@@ -98,7 +104,9 @@ default: .Pending
 } }()),
                 uploadedDate: uploadedDate,
                 reviewedDate: reviewedDate,
-                rejectionReason: rejectionReason
+                rejectionReason: rejectionReason,
+                reviewerSign: reviewerSign,
+                docPhoto: docPhoto
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -127,6 +135,8 @@ default: .Pending
             uploadedDate = item.uploadedDate ?? Date()
             reviewedDate = item.reviewedDate ?? Date()
             rejectionReason = item.rejectionReason ?? ""
+            reviewerSign = item.reviewerSign ?? ""
+            docPhoto = item.docPhoto ?? ""
         } catch {
             failure = PortalErrors.record(error)
         }

@@ -416,7 +416,7 @@ struct AnalysisScreenView: View {
             let raw: String
             switch param.source {
             case "session":
-                raw = sessionValue(param.session ?? "customerId")
+                raw = sessionValue(param.session ?? param.name)
             case "picker":
                 raw = selectedFilter.map(String.init) ?? ""
             case "choice":
@@ -433,7 +433,7 @@ struct AnalysisScreenView: View {
                     raw = fromKey
                 }
             }
-            let encoded = raw.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? raw
+            let encoded = raw.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
             path = path.replacingOccurrences(of: "{\(param.name)}", with: encoded)
         }
         guard request.page, !request.pageQuery.isEmpty else { return path }
@@ -453,10 +453,7 @@ struct AnalysisScreenView: View {
     }
 
     private func sessionValue(_ slot: String) -> String {
-        switch slot {
-        case "sellerId": return String(session.sellerId)
-        default: return String(session.customerId)
-        }
+        session.screenClaim(slot)
     }
 
     private func styled(_ rows: [GatewayRow], keyFields: [String]) -> [GatewayRow] {

@@ -6,12 +6,14 @@ let package = Package(
     platforms: [.iOS(.v18), .macOS(.v14)],
     products: [
         .library(name: "QuickCodeHTTP", targets: ["QuickCodeHTTP"]),
+        .library(name: "EmailModuleClient", targets: ["EmailModuleClient"]),
         .library(name: "FinanceSettlementModuleClient", targets: ["FinanceSettlementModuleClient"]),
         .library(name: "IdentityClient", targets: ["IdentityClient"]),
         .library(name: "OrderManagementModuleClient", targets: ["OrderManagementModuleClient"]),
         .library(name: "PricingEngineModuleClient", targets: ["PricingEngineModuleClient"]),
         .library(name: "ProductCatalogModuleClient", targets: ["ProductCatalogModuleClient"]),
         .library(name: "SellerManagementModuleClient", targets: ["SellerManagementModuleClient"]),
+        .library(name: "SmsModuleClient", targets: ["SmsModuleClient"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-openapi-runtime", from: "1.7.0"),
@@ -28,6 +30,15 @@ let package = Package(
                 .product(name: "HTTPTypes", package: "swift-http-types"),
                 .product(name: "Pulse", package: "Pulse"),
             ]
+        ),
+        .target(
+            name: "EmailModuleClient",
+            dependencies: [
+                "QuickCodeHTTP",
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+                .product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
+            ],
+            plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
         ),
         .target(
             name: "FinanceSettlementModuleClient",
@@ -76,6 +87,15 @@ let package = Package(
         ),
         .target(
             name: "SellerManagementModuleClient",
+            dependencies: [
+                "QuickCodeHTTP",
+                .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),
+                .product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
+            ],
+            plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
+        ),
+        .target(
+            name: "SmsModuleClient",
             dependencies: [
                 "QuickCodeHTTP",
                 .product(name: "OpenAPIRuntime", package: "swift-openapi-runtime"),

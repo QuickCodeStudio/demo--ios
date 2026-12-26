@@ -82,7 +82,9 @@ struct OrderManagementModuleOrderDetailView: View {
                     PortalValue(id: "totalAmount", label: "Total Amount", text: item.totalAmount.map { PortalNumber.decimal($0) } ?? "", kind: .decimal),
                     PortalValue(id: "shippingAddress", label: "Shipping Address", text: item.shippingAddress ?? "", kind: .text),
                     PortalValue(id: "status", label: "Status", text: item.status.map { String($0.value1.rawValue) } ?? "", kind: .text),
-                    PortalValue(id: "orderDate", label: "Order Date", text: item.orderDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date)
+                    PortalValue(id: "orderDate", label: "Order Date", text: item.orderDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
+                    PortalValue(id: "shippingMethodId", label: "Shipping Method Id", text: item.shippingMethodId.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
+                    PortalValue(id: "dropoffCoordinates", label: "Dropoff Coordinates", text: item.dropoffCoordinates ?? "", kind: .text)
                     ]
                 )
             row = await PortalRefEnricher.enrich(loaded, module: "order-management-module", session: session)
@@ -174,12 +176,15 @@ struct OrderManagementModuleOrderDetailView: View {
                     keys: [item.id.map { String($0) } ?? ""],
                     title: item.trackingNumber ?? "",
                     subtitle: item.status.map { String($0.value1.rawValue) } ?? "",
-                    image: nil,
+                    image: remoteMediaURL(item.proofPhoto ?? ""),
                     fields: [
                     PortalValue(id: "id", label: "Id", text: item.id.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
                     PortalValue(id: "trackingNumber", label: "Tracking Number", text: item.trackingNumber ?? "", kind: .text),
                     PortalValue(id: "status", label: "Status", text: item.status.map { String($0.value1.rawValue) } ?? "", kind: .text),
-                    PortalValue(id: "shippedDate", label: "Shipped Date", text: item.shippedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date)
+                    PortalValue(id: "shippedDate", label: "Shipped Date", text: item.shippedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
+                    PortalValue(id: "coordinates", label: "Coordinates", text: item.coordinates ?? "", kind: .text),
+                    PortalValue(id: "proofPhoto", label: "Proof Photo", text: item.proofPhoto ?? "", kind: .image),
+                    PortalValue(id: "signature", label: "Signature", text: item.signature ?? "", kind: .text)
                     ]
                 )
                     }

@@ -15,6 +15,8 @@ struct OrderManagementModuleOrderFormView: View {
     @State private var shippingAddress = ""
     @State private var status = "PendingPayment"
     @State private var orderDate = Date()
+    @State private var shippingMethodId = ""
+    @State private var dropoffCoordinates = ""
     @State private var busy = false
     @State private var failure: String?
 
@@ -34,6 +36,8 @@ struct OrderManagementModuleOrderFormView: View {
                     FieldLabel(label: "shipping Address") { TextField("shipping Address", text: $shippingAddress) }
                     SelectField(label: "status", options: [(id: "PendingPayment", name: "Pending Payment"), (id: "Processing", name: "Processing"), (id: "Shipped", name: "Shipped"), (id: "Delivered", name: "Delivered"), (id: "Completed", name: "Completed"), (id: "Cancelled", name: "Cancelled"), (id: "ReturnRequested", name: "Return Requested")], selection: $status)
                     DateField(label: "order Date", date: $orderDate)
+                    NumberField(label: "shipping Method Id", text: $shippingMethodId)
+                    FieldLabel(label: "dropoff Coordinates") { TextField("dropoff Coordinates", text: $dropoffCoordinates) }
                     if let failure {
                         Text(failure).foregroundStyle(.red)
                     }
@@ -72,7 +76,9 @@ case "Cancelled": .Cancelled
 case "ReturnRequested": .ReturnRequested
 default: .PendingPayment
 } }()),
-                orderDate: orderDate
+                orderDate: orderDate,
+                shippingMethodId: Int32(shippingMethodId) ?? 0,
+                dropoffCoordinates: dropoffCoordinates
             ))))
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
@@ -94,7 +100,9 @@ case "Cancelled": .Cancelled
 case "ReturnRequested": .ReturnRequested
 default: .PendingPayment
 } }()),
-                orderDate: orderDate
+                orderDate: orderDate,
+                shippingMethodId: Int32(shippingMethodId) ?? 0,
+                dropoffCoordinates: dropoffCoordinates
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -123,6 +131,8 @@ default: .PendingPayment
             shippingAddress = item.shippingAddress ?? ""
             status = item.status.map { String($0.value1.rawValue) } ?? "PendingPayment"
             orderDate = item.orderDate ?? Date()
+            shippingMethodId = item.shippingMethodId.map { PortalNumber.integer($0) } ?? ""
+            dropoffCoordinates = item.dropoffCoordinates ?? ""
         } catch {
             failure = PortalErrors.record(error)
         }

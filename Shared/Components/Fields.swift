@@ -123,6 +123,26 @@ struct SelectField: View {
     }
 }
 
+enum SelectChoices {
+    static func merge(current: String, rows: [GatewayRow], key: String, seed: [String] = []) -> [(id: String, name: String)] {
+        var seen = Set<String>()
+        var options: [(id: String, name: String)] = []
+        func add(_ raw: String) {
+            let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !value.isEmpty, seen.insert(value).inserted else { return }
+            options.append((id: value, name: value.replacingOccurrences(of: "_", with: " ")))
+        }
+        for value in seed {
+            add(value)
+        }
+        add(current)
+        for row in rows {
+            add(QcRowProjector.string(row, key: key))
+        }
+        return options
+    }
+}
+
 /// Form FK field — loads ref-table rows and opens the same searchable combo sheet as web Portal.
 struct PortalForeignKeyField: View {
     let label: String

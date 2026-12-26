@@ -14,6 +14,9 @@ struct OrderManagementModuleReturnRequestFormView: View {
     @State private var status = "Requested"
     @State private var requestedDate = Date()
     @State private var updatedDate = Date()
+    @State private var evidencePhoto = ""
+    @State private var signature = ""
+    @State private var voiceNote = ""
     @State private var busy = false
     @State private var failure: String?
 
@@ -33,6 +36,9 @@ struct OrderManagementModuleReturnRequestFormView: View {
                     DateField(label: "requested Date", date: $requestedDate)
                     DateField(label: "updated Date", date: $updatedDate)
                         .disabled(!keys.isEmpty)
+                    MediaUploadField(label: "evidence Photo", kind: .image, text: $evidencePhoto)
+                    FieldLabel(label: "signature") { TextField("signature", text: $signature) }
+                    LongTextField(label: "voice Note", text: $voiceNote)
                     if let failure {
                         Text(failure).foregroundStyle(.red)
                     }
@@ -69,7 +75,10 @@ case "Completed": .Completed
 default: .Requested
 } }()),
                 requestedDate: requestedDate,
-                updatedDate: updatedDate
+                updatedDate: updatedDate,
+                evidencePhoto: evidencePhoto,
+                signature: signature,
+                voiceNote: voiceNote
             ))))
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
@@ -89,7 +98,10 @@ case "Completed": .Completed
 default: .Requested
 } }()),
                 requestedDate: requestedDate,
-                updatedDate: updatedDate
+                updatedDate: updatedDate,
+                evidencePhoto: evidencePhoto,
+                signature: signature,
+                voiceNote: voiceNote
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -117,6 +129,9 @@ default: .Requested
             status = item.status.map { String($0.value1.rawValue) } ?? "Requested"
             requestedDate = item.requestedDate ?? Date()
             updatedDate = item.updatedDate ?? Date()
+            evidencePhoto = item.evidencePhoto ?? ""
+            signature = item.signature ?? ""
+            voiceNote = item.voiceNote ?? ""
         } catch {
             failure = PortalErrors.record(error)
         }

@@ -18,16 +18,20 @@
 		5E8B1F0A2F00000700000034 /* Pulse in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000700000021 /* Pulse */; };
 		5E8B1F0A2F00000700000035 /* PulseUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000700000022 /* PulseUI */; };
 		5E8B1F0A2F00000700000036 /* PulseProxy in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000700000023 /* PulseProxy */; };
-		5E8B1F0A2F00000300000001 /* FinanceSettlementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000001 /* FinanceSettlementModuleClient */; };
-		5E8B1F0A2F00000400000001 /* FinanceSettlementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000001 /* FinanceSettlementModuleClient */; };
-		5E8B1F0A2F00000300000002 /* OrderManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000002 /* OrderManagementModuleClient */; };
-		5E8B1F0A2F00000400000002 /* OrderManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000002 /* OrderManagementModuleClient */; };
-		5E8B1F0A2F00000300000003 /* PricingEngineModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000003 /* PricingEngineModuleClient */; };
-		5E8B1F0A2F00000400000003 /* PricingEngineModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000003 /* PricingEngineModuleClient */; };
-		5E8B1F0A2F00000300000004 /* ProductCatalogModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000004 /* ProductCatalogModuleClient */; };
-		5E8B1F0A2F00000400000004 /* ProductCatalogModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000004 /* ProductCatalogModuleClient */; };
-		5E8B1F0A2F00000300000005 /* SellerManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000005 /* SellerManagementModuleClient */; };
-		5E8B1F0A2F00000400000005 /* SellerManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000005 /* SellerManagementModuleClient */; };
+		5E8B1F0A2F00000300000001 /* EmailModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000001 /* EmailModuleClient */; };
+		5E8B1F0A2F00000400000001 /* EmailModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000001 /* EmailModuleClient */; };
+		5E8B1F0A2F00000300000002 /* FinanceSettlementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000002 /* FinanceSettlementModuleClient */; };
+		5E8B1F0A2F00000400000002 /* FinanceSettlementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000002 /* FinanceSettlementModuleClient */; };
+		5E8B1F0A2F00000300000003 /* OrderManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000003 /* OrderManagementModuleClient */; };
+		5E8B1F0A2F00000400000003 /* OrderManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000003 /* OrderManagementModuleClient */; };
+		5E8B1F0A2F00000300000004 /* PricingEngineModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000004 /* PricingEngineModuleClient */; };
+		5E8B1F0A2F00000400000004 /* PricingEngineModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000004 /* PricingEngineModuleClient */; };
+		5E8B1F0A2F00000300000005 /* ProductCatalogModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000005 /* ProductCatalogModuleClient */; };
+		5E8B1F0A2F00000400000005 /* ProductCatalogModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000005 /* ProductCatalogModuleClient */; };
+		5E8B1F0A2F00000300000006 /* SellerManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000006 /* SellerManagementModuleClient */; };
+		5E8B1F0A2F00000400000006 /* SellerManagementModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000006 /* SellerManagementModuleClient */; };
+		5E8B1F0A2F00000300000007 /* SmsModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000500000007 /* SmsModuleClient */; };
+		5E8B1F0A2F00000400000007 /* SmsModuleClient in Frameworks */ = {isa = PBXBuildFile; productRef = 5E8B1F0A2F00000600000007 /* SmsModuleClient */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -63,11 +67,13 @@
 				5E8B1F0A2F00000700000033 /* PulseProxy in Frameworks */,
 				5E8B1F0A2F00000100000021 /* QuickCodeHTTP in Frameworks */,
 				5E8B1F0A2F00000100000022 /* IdentityClient in Frameworks */,
-				5E8B1F0A2F00000300000005 /* SellerManagementModuleClient in Frameworks */,
-				5E8B1F0A2F00000300000004 /* ProductCatalogModuleClient in Frameworks */,
-				5E8B1F0A2F00000300000003 /* PricingEngineModuleClient in Frameworks */,
-				5E8B1F0A2F00000300000002 /* OrderManagementModuleClient in Frameworks */,
-				5E8B1F0A2F00000300000001 /* FinanceSettlementModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000007 /* SmsModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000006 /* SellerManagementModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000005 /* ProductCatalogModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000004 /* PricingEngineModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000003 /* OrderManagementModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000002 /* FinanceSettlementModuleClient in Frameworks */,
+				5E8B1F0A2F00000300000001 /* EmailModuleClient in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,11 +86,13 @@
 				5E8B1F0A2F00000700000036 /* PulseProxy in Frameworks */,
 				5E8B1F0A2F00000200000021 /* QuickCodeHTTP in Frameworks */,
 				5E8B1F0A2F00000200000022 /* IdentityClient in Frameworks */,
-				5E8B1F0A2F00000400000005 /* SellerManagementModuleClient in Frameworks */,
-				5E8B1F0A2F00000400000004 /* ProductCatalogModuleClient in Frameworks */,
-				5E8B1F0A2F00000400000003 /* PricingEngineModuleClient in Frameworks */,
-				5E8B1F0A2F00000400000002 /* OrderManagementModuleClient in Frameworks */,
-				5E8B1F0A2F00000400000001 /* FinanceSettlementModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000007 /* SmsModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000006 /* SellerManagementModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000005 /* ProductCatalogModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000004 /* PricingEngineModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000003 /* OrderManagementModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000002 /* FinanceSettlementModuleClient in Frameworks */,
+				5E8B1F0A2F00000400000001 /* EmailModuleClient in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -133,11 +141,13 @@
 			packageProductDependencies = (
 				5E8B1F0A2F00000100000031 /* QuickCodeHTTP */,
 				5E8B1F0A2F00000100000032 /* IdentityClient */,
-				5E8B1F0A2F00000500000005 /* SellerManagementModuleClient */,
-				5E8B1F0A2F00000500000004 /* ProductCatalogModuleClient */,
-				5E8B1F0A2F00000500000003 /* PricingEngineModuleClient */,
-				5E8B1F0A2F00000500000002 /* OrderManagementModuleClient */,
-				5E8B1F0A2F00000500000001 /* FinanceSettlementModuleClient */,
+				5E8B1F0A2F00000500000007 /* SmsModuleClient */,
+				5E8B1F0A2F00000500000006 /* SellerManagementModuleClient */,
+				5E8B1F0A2F00000500000005 /* ProductCatalogModuleClient */,
+				5E8B1F0A2F00000500000004 /* PricingEngineModuleClient */,
+				5E8B1F0A2F00000500000003 /* OrderManagementModuleClient */,
+				5E8B1F0A2F00000500000002 /* FinanceSettlementModuleClient */,
+				5E8B1F0A2F00000500000001 /* EmailModuleClient */,
 
 				5E8B1F0A2F00000700000011 /* Pulse */,
 				5E8B1F0A2F00000700000012 /* PulseUI */,
@@ -167,11 +177,13 @@
 			packageProductDependencies = (
 				5E8B1F0A2F00000200000031 /* QuickCodeHTTP */,
 				5E8B1F0A2F00000200000032 /* IdentityClient */,
-				5E8B1F0A2F00000600000005 /* SellerManagementModuleClient */,
-				5E8B1F0A2F00000600000004 /* ProductCatalogModuleClient */,
-				5E8B1F0A2F00000600000003 /* PricingEngineModuleClient */,
-				5E8B1F0A2F00000600000002 /* OrderManagementModuleClient */,
-				5E8B1F0A2F00000600000001 /* FinanceSettlementModuleClient */,
+				5E8B1F0A2F00000600000007 /* SmsModuleClient */,
+				5E8B1F0A2F00000600000006 /* SellerManagementModuleClient */,
+				5E8B1F0A2F00000600000005 /* ProductCatalogModuleClient */,
+				5E8B1F0A2F00000600000004 /* PricingEngineModuleClient */,
+				5E8B1F0A2F00000600000003 /* OrderManagementModuleClient */,
+				5E8B1F0A2F00000600000002 /* FinanceSettlementModuleClient */,
+				5E8B1F0A2F00000600000001 /* EmailModuleClient */,
 			
 				5E8B1F0A2F00000700000021 /* Pulse */,
 				5E8B1F0A2F00000700000022 /* PulseUI */,
@@ -540,55 +552,75 @@
 			package = 5E8B1F0A2F00000700000001 /* XCRemoteSwiftPackageReference "Pulse" */;
 			productName = PulseProxy;
 		};
-		5E8B1F0A2F00000500000001 /* FinanceSettlementModuleClient */ = {
+		5E8B1F0A2F00000500000001 /* EmailModuleClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
+			productName = EmailModuleClient;
+		};
+		5E8B1F0A2F00000600000001 /* EmailModuleClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
+			productName = EmailModuleClient;
+		};
+		5E8B1F0A2F00000500000002 /* FinanceSettlementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = FinanceSettlementModuleClient;
 		};
-		5E8B1F0A2F00000600000001 /* FinanceSettlementModuleClient */ = {
+		5E8B1F0A2F00000600000002 /* FinanceSettlementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = FinanceSettlementModuleClient;
 		};
-		5E8B1F0A2F00000500000002 /* OrderManagementModuleClient */ = {
+		5E8B1F0A2F00000500000003 /* OrderManagementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = OrderManagementModuleClient;
 		};
-		5E8B1F0A2F00000600000002 /* OrderManagementModuleClient */ = {
+		5E8B1F0A2F00000600000003 /* OrderManagementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = OrderManagementModuleClient;
 		};
-		5E8B1F0A2F00000500000003 /* PricingEngineModuleClient */ = {
+		5E8B1F0A2F00000500000004 /* PricingEngineModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = PricingEngineModuleClient;
 		};
-		5E8B1F0A2F00000600000003 /* PricingEngineModuleClient */ = {
+		5E8B1F0A2F00000600000004 /* PricingEngineModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = PricingEngineModuleClient;
 		};
-		5E8B1F0A2F00000500000004 /* ProductCatalogModuleClient */ = {
+		5E8B1F0A2F00000500000005 /* ProductCatalogModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = ProductCatalogModuleClient;
 		};
-		5E8B1F0A2F00000600000004 /* ProductCatalogModuleClient */ = {
+		5E8B1F0A2F00000600000005 /* ProductCatalogModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = ProductCatalogModuleClient;
 		};
-		5E8B1F0A2F00000500000005 /* SellerManagementModuleClient */ = {
+		5E8B1F0A2F00000500000006 /* SellerManagementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = SellerManagementModuleClient;
 		};
-		5E8B1F0A2F00000600000005 /* SellerManagementModuleClient */ = {
+		5E8B1F0A2F00000600000006 /* SellerManagementModuleClient */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
 			productName = SellerManagementModuleClient;
+		};
+		5E8B1F0A2F00000500000007 /* SmsModuleClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
+			productName = SmsModuleClient;
+		};
+		5E8B1F0A2F00000600000007 /* SmsModuleClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E8B1F0A2F00000100000020 /* XCLocalSwiftPackageReference "Clients" */;
+			productName = SmsModuleClient;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

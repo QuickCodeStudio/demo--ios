@@ -21,6 +21,10 @@ enum PortalErrors {
         return buffer.reversed()
     }
 
+    static func isNotFound(_ error: Error) -> Bool {
+        (error as? APIFailure)?.status == 404
+    }
+
     /// Record a thrown error; returns the message safe to show in UI.
     @discardableResult
     static func record(_ error: Error) -> String {

@@ -44,9 +44,9 @@ enum GatewayRows {
             return PortalValue(id: key, label: label(key), text: string(raw), kind: kind(key, raw))
         }
         return GatewayRow(
-            id: recordId.map(String.init) ?? title,
+            id: recordId.map(String.init) ?? short(value(record, "id")) ?? title,
             recordId: recordId,
-            keys: recordId.map { [String($0)] } ?? [],
+            keys: recordId.map { [String($0)] } ?? short(value(record, "id")).map { [$0] } ?? [],
             title: title,
             subtitle: secondary,
             image: picture(record),

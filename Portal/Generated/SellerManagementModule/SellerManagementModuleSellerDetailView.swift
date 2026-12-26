@@ -174,12 +174,15 @@ struct SellerManagementModuleSellerDetailView: View {
                     keys: [item.id.map { String($0) } ?? ""],
                     title: item.name ?? "",
                     subtitle: item.isActive.map { $0 ? "Yes" : "No" } ?? "",
-                    image: nil,
+                    image: remoteMediaURL(item.logoUrl ?? ""),
                     fields: [
                     PortalValue(id: "id", label: "Id", text: item.id.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
                     PortalValue(id: "name", label: "Name", text: item.name ?? "", kind: .text),
                     PortalValue(id: "slug", label: "Slug", text: item.slug ?? "", kind: .text),
-                    PortalValue(id: "isActive", label: "Is Active", text: item.isActive.map { $0 ? "Yes" : "No" } ?? "", kind: .bool)
+                    PortalValue(id: "isActive", label: "Is Active", text: item.isActive.map { $0 ? "Yes" : "No" } ?? "", kind: .bool),
+                    PortalValue(id: "description", label: "Description", text: item.description ?? "", kind: .long),
+                    PortalValue(id: "logoUrl", label: "Logo Url", text: item.logoUrl ?? "", kind: .image),
+                    PortalValue(id: "coordinates", label: "Coordinates", text: item.coordinates ?? "", kind: .text)
                     ]
                 )
                     }

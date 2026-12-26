@@ -14,6 +14,7 @@ struct SellerManagementModuleStoreFormView: View {
     @State private var description = ""
     @State private var logoUrl = ""
     @State private var isActive = false
+    @State private var coordinates = ""
     @State private var busy = false
     @State private var failure: String?
 
@@ -32,6 +33,7 @@ struct SellerManagementModuleStoreFormView: View {
                     LongTextField(label: "description", text: $description)
                     MediaUploadField(label: "logo Url", kind: .image, text: $logoUrl)
                     SwitchField(label: "is Active", isOn: $isActive)
+                    FieldLabel(label: "coordinates") { TextField("coordinates", text: $coordinates) }
                     if let failure {
                         Text(failure).foregroundStyle(.red)
                     }
@@ -60,7 +62,8 @@ struct SellerManagementModuleStoreFormView: View {
                 slug: slug,
                 description: description,
                 logoUrl: logoUrl,
-                isActive: isActive
+                isActive: isActive,
+                coordinates: coordinates
             ))))
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
@@ -72,7 +75,8 @@ struct SellerManagementModuleStoreFormView: View {
                 slug: slug,
                 description: description,
                 logoUrl: logoUrl,
-                isActive: isActive
+                isActive: isActive,
+                coordinates: coordinates
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -100,6 +104,7 @@ struct SellerManagementModuleStoreFormView: View {
             description = item.description ?? ""
             logoUrl = item.logoUrl ?? ""
             isActive = item.isActive ?? false
+            coordinates = item.coordinates ?? ""
         } catch {
             failure = PortalErrors.record(error)
         }

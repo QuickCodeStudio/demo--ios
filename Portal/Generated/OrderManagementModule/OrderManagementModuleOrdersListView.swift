@@ -149,7 +149,9 @@ struct OrderManagementModuleOrdersListView: View {
                     PortalValue(id: "totalAmount", label: "Total Amount", text: item.totalAmount.map { PortalNumber.decimal($0) } ?? "", kind: .decimal),
                     PortalValue(id: "shippingAddress", label: "Shipping Address", text: item.shippingAddress ?? "", kind: .text),
                     PortalValue(id: "status", label: "Status", text: item.status.map { String($0.value1.rawValue) } ?? "", kind: .text),
-                    PortalValue(id: "orderDate", label: "Order Date", text: item.orderDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date)
+                    PortalValue(id: "orderDate", label: "Order Date", text: item.orderDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
+                    PortalValue(id: "shippingMethodId", label: "Shipping Method Id", text: item.shippingMethodId.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
+                    PortalValue(id: "dropoffCoordinates", label: "Dropoff Coordinates", text: item.dropoffCoordinates ?? "", kind: .text)
                     ]
                 )
             }

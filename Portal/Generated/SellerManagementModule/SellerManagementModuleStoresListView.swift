@@ -148,7 +148,8 @@ struct SellerManagementModuleStoresListView: View {
                     PortalValue(id: "slug", label: "Slug", text: item.slug ?? "", kind: .text),
                     PortalValue(id: "description", label: "Description", text: item.description ?? "", kind: .long),
                     PortalValue(id: "logoUrl", label: "Logo Url", text: item.logoUrl ?? "", kind: .image),
-                    PortalValue(id: "isActive", label: "Is Active", text: item.isActive.map { $0 ? "Yes" : "No" } ?? "", kind: .bool)
+                    PortalValue(id: "isActive", label: "Is Active", text: item.isActive.map { $0 ? "Yes" : "No" } ?? "", kind: .bool),
+                    PortalValue(id: "coordinates", label: "Coordinates", text: item.coordinates ?? "", kind: .text)
                     ]
                 )
             }

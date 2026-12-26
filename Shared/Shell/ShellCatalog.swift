@@ -10,6 +10,7 @@ enum ShellCatalog {
         var module: String
         var model: String
         var application: String?
+        var roles: [String]?
     }
 
     struct Document: Decodable {
@@ -30,7 +31,8 @@ enum ShellCatalog {
                 symbol: page.symbol,
                 group: page.group,
                 route: .resource(module: page.module, model: page.model, title: page.title),
-                application: page.application ?? ""
+                application: page.application ?? "",
+                roles: page.roles ?? []
             )
         }
     }

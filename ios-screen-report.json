@@ -1,0 +1,7 @@
+{
+  "screenCount": 30,
+  "issues": [
+    "ProductCatalogModule/SellerProducts: No unique compatible Swagger operation for \u0027UPDATE_PHOTO\u0027. Request disabled.",
+    "PricingEngineModule/SellerCommissionDetail: No unique compatible Swagger operation for \u0027ASSIGN\u0027. Request disabled."
+  ]
+}

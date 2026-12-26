@@ -5,7 +5,6 @@ import SwiftUI
 struct GroupChoiceSheet: View {
     @Environment(SessionStore.self) private var session
     @Environment(\.colorScheme) private var colorScheme
-    @State private var failure: String?
     @State private var busy = false
     @State private var pending: String?
 
@@ -34,32 +33,7 @@ struct GroupChoiceSheet: View {
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(28)
         .interactiveDismissDisabled(busy)
-        .overlay {
-            if busy {
-                ZStack {
-                    Rectangle()
-                        .fill(.ultraThinMaterial)
-                    VStack(spacing: 12) {
-                        QcLoadingMark(width: 72, showsStream: true, label: nil)
-                        Text("Switching role")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Brand.text(colorScheme))
-                    }
-                }
-                .ignoresSafeArea()
-                .transition(.opacity)
-            }
-        }
-        .animation(.smooth(duration: 0.2), value: busy)
         .onDisappear { session.finishGroupChoice() }
-        .alert("Could not switch", isPresented: Binding(
-            get: { failure != nil },
-            set: { if !$0 { failure = nil } }
-        )) {
-            Button("OK", role: .cancel) { failure = nil }
-        } message: {
-            Text(failure ?? "")
-        }
     }
 
     private var sheetHeight: CGFloat {
@@ -124,7 +98,62 @@ struct GroupChoiceSheet: View {
         do {
             try await session.switchGroup(to: group.name)
         } catch {
-            failure = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            session.switchError = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         }
+    }
+}
+
+/// Full-screen QuickCode logo transition shown while switching the active application role.
+struct RoleSwitchOverlay: View {
+    let target: AppMembership
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var title: String {
+        target.application.isEmpty ? target.name : target.application
+    }
+
+    var body: some View {
+        ZStack {
+            (colorScheme == .dark ? Color.black : Brand.background(colorScheme))
+                .ignoresSafeArea()
+            Circle()
+                .fill(Brand.action.opacity(colorScheme == .dark ? 0.18 : 0.11))
+                .frame(width: 440, height: 280)
+                .blur(radius: 38)
+            if colorScheme == .dark {
+                Circle()
+                    .fill(Brand.gold.opacity(0.09))
+                    .frame(width: 260, height: 180)
+                    .blur(radius: 40)
+                    .offset(x: 85, y: 65)
+            }
+            VStack(spacing: 0) {
+                let logoWidth: CGFloat = 220
+                QcLoadingLogo(width: logoWidth)
+                VStack(spacing: 8) {
+                    Text("Switching role")
+                        .font(.footnote.weight(.semibold))
+                        .tracking(0.4)
+                        .foregroundStyle(Brand.muted(colorScheme))
+                    Text(title)
+                        .font(.system(size: 30, weight: .bold))
+                        .tracking(-0.8)
+                        .foregroundStyle(Brand.text(colorScheme))
+                    if !target.application.isEmpty {
+                        Text(target.name)
+                            .font(.subheadline)
+                            .foregroundStyle(Brand.muted(colorScheme))
+                    }
+                }
+                .padding(.top, 26)
+                .multilineTextAlignment(.center)
+                QcLogoStream()
+                    .frame(width: logoWidth, height: 2)
+                    .padding(.top, 26)
+            }
+            .padding(.horizontal, 28)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Switching role to \(title)")
     }
 }

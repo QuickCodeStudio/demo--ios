@@ -14,6 +14,9 @@ struct OrderManagementModuleShipmentFormView: View {
     @State private var status = "Pending"
     @State private var shippedDate = Date()
     @State private var deliveredDate = Date()
+    @State private var coordinates = ""
+    @State private var proofPhoto = ""
+    @State private var signature = ""
     @State private var busy = false
     @State private var failure: String?
 
@@ -32,6 +35,9 @@ struct OrderManagementModuleShipmentFormView: View {
                     SelectField(label: "status", options: [(id: "Pending", name: "Pending"), (id: "InTransit", name: "In Transit"), (id: "Delivered", name: "Delivered"), (id: "FailedDelivery", name: "Failed Delivery")], selection: $status)
                     DateField(label: "shipped Date", date: $shippedDate)
                     DateField(label: "delivered Date", date: $deliveredDate)
+                    FieldLabel(label: "coordinates") { TextField("coordinates", text: $coordinates) }
+                    MediaUploadField(label: "proof Photo", kind: .image, text: $proofPhoto)
+                    FieldLabel(label: "signature") { TextField("signature", text: $signature) }
                     if let failure {
                         Text(failure).foregroundStyle(.red)
                     }
@@ -66,7 +72,10 @@ case "FailedDelivery": .FailedDelivery
 default: .Pending
 } }()),
                 shippedDate: shippedDate,
-                deliveredDate: deliveredDate
+                deliveredDate: deliveredDate,
+                coordinates: coordinates,
+                proofPhoto: proofPhoto,
+                signature: signature
             ))))
             guard case .created = output else { throw APIFailure.from(status: 0) }
             } else {
@@ -84,7 +93,10 @@ case "FailedDelivery": .FailedDelivery
 default: .Pending
 } }()),
                 shippedDate: shippedDate,
-                deliveredDate: deliveredDate
+                deliveredDate: deliveredDate,
+                coordinates: coordinates,
+                proofPhoto: proofPhoto,
+                signature: signature
             ))))
             guard case .ok = output else { throw APIFailure.from(status: 0) }
             }
@@ -112,6 +124,9 @@ default: .Pending
             status = item.status.map { String($0.value1.rawValue) } ?? "Pending"
             shippedDate = item.shippedDate ?? Date()
             deliveredDate = item.deliveredDate ?? Date()
+            coordinates = item.coordinates ?? ""
+            proofPhoto = item.proofPhoto ?? ""
+            signature = item.signature ?? ""
         } catch {
             failure = PortalErrors.record(error)
         }

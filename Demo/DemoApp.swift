@@ -7,6 +7,7 @@ struct DemoApp: App {
     @State private var gate = AppGatewayGate(access: .password)
 
     init() {
+        QcMediaStore.pruneUnsaved()
         ClientHeaders.applicationName = ""
     }
 
@@ -19,6 +20,9 @@ struct DemoApp: App {
                         .environment(\.openGatewayPicker, gate.openPicker)
                         .portalShakeToReport()
                         .id(GatewayServer.url.absoluteString)
+                        .onOpenURL { url in
+                            NotificationCenter.default.post(name: .qcDeepLink, object: url)
+                        }
                 } else {
                     Color.clear.ignoresSafeArea()
                 }
@@ -45,20 +49,15 @@ struct RootView: View {
         Group {
             if splashVisible {
                 SplashView()
-            } else if session.token == nil {
-                // Anon mint failed — allow account login as fallback.
+            } else if session.token == nil || (session.isGuest && !session.hasGuestScreens) {
                 LoginView()
             } else {
-                // Same shell as Portal; AppShellContent supplies analysis / curated screens.
                 PortalMenuView()
             }
         }
         .task {
             async let hold: Void = holdSplash()
             await session.restore()
-            if session.token == nil {
-                _ = try? await session.ensureAnonymous()
-            }
             await hold
             splashVisible = false
         }

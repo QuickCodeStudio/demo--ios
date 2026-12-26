@@ -57,7 +57,7 @@ struct PortalMenuView: View {
     @State private var menuOpen = false
     @State private var dragOffset: CGFloat = 0
     @State private var settingsOpen = false
-    @State private var settingsDetent: PresentationDetent = .large
+    @State private var settingsDetent: PresentationDetent = .height(376)
     @State private var logoPlay = 0
     @State private var pageToken = 0
     @State private var sized = false
@@ -135,7 +135,7 @@ struct PortalMenuView: View {
         .environment(\.portalShellActions, PortalShellActions(
             openMenu: toggleMenu,
             openDashboard: openDashboard,
-            openSettings: { settingsOpen = true },
+            openSettings: { presentSettings() },
             goBack: { backPage() },
             menuOpen: menuOpen,
             showsDashboard: router.root != .home || !router.path.isEmpty,
@@ -191,9 +191,26 @@ struct PortalMenuView: View {
             GroupChoiceSheet()
         }
         .sheet(isPresented: $settingsOpen) {
+            // Opens at the fitted content height; `.large` stays available by dragging up
+            // (Change password / API key / Approvals pushed inside need the room).
             SettingsSheet()
-                .portalSheetPresentation($settingsDetent)
-                .onAppear { settingsDetent = .large }
+                .portalSheetPresentation($settingsDetent, detents: [.height(settingsSheetHeight(session: session)), .large])
+        }
+        .overlay {
+            if let target = session.switchingToGroup {
+                RoleSwitchOverlay(target: target)
+                    .transition(.opacity)
+                    .zIndex(100)
+            }
+        }
+        .animation(.easeInOut(duration: 0.28), value: session.switchingToGroup != nil)
+        .alert("Could not switch", isPresented: Binding(
+            get: { session.switchError != nil },
+            set: { if !$0 { session.switchError = nil } }
+        )) {
+            Button("OK", role: .cancel) { session.switchError = nil }
+        } message: {
+            Text(session.switchError ?? "")
         }
     }
 
@@ -287,18 +304,25 @@ struct PortalMenuView: View {
     }
 
     /// Portal: hide pages without List grant (Dashboard always kept).
-    /// Demo/product: curated `menuPages` have no portal grant keys — show them as-is.
+    /// Product navigation uses the declared screen roles and the current application.
     private var menuPages: [ShellPage] {
         if AppShellContent.loadsRemoteMenus {
             return menus.pages.filter(access.allowsMenu)
         }
-        guard AppShellContent.combinesApplications else { return menus.pages }
+        let allowed = menus.pages.filter { session.canOpenScreen(roles: $0.roles) }
+        guard AppShellContent.combinesApplications else { return allowed }
         let chosen = session.isGuest ? "" : session.activeApplication
         let application = chosen.isEmpty ? AppShellContent.guestApplication : chosen
-        if application.isEmpty { return menus.pages }
-        return menus.pages.filter {
+        if application.isEmpty { return allowed }
+        return allowed.filter {
             $0.application.isEmpty || $0.application.caseInsensitiveCompare(application) == .orderedSame
         }
+    }
+
+    /// Opens settings at its fitted height instead of `.large`.
+    private func presentSettings() {
+        settingsDetent = .height(settingsSheetHeight(session: session))
+        settingsOpen = true
     }
 
     private func menuPanel(column: Bool) -> some View {
@@ -314,7 +338,7 @@ struct PortalMenuView: View {
             width: menuWidth,
             onAccount: {
                 if !usesSplitLayout { closeMenu() }
-                settingsOpen = true
+                presentSettings()
             }
         ) { page in
             openPage(page)

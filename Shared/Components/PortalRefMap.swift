@@ -4,7 +4,13 @@ import Foundation
 enum PortalRefMap {
     static func model(module: String, field: String) -> String? {
         switch (module, field) {
+        case ("email-module", "campaignId"): return "campaigns"
+        case ("email-module", "messageId"): return "messages"
+        case ("email-module", "otpMessageId"): return "otp-messages"
+        case ("email-module", "senderId"): return "senders"
+        case ("email-module", "templateName"): return "message-templates"
         case ("finance-settlement-module", "commissionModelId"): return "commission-models"
+        case ("finance-settlement-module", "commissionRuleId"): return "commission-rules"
         case ("finance-settlement-module", "payoutId"): return "seller-payouts"
         case ("finance-settlement-module", "payoutPeriodId"): return "payout-periods"
         case ("identity-module", "apiKeyId"): return "api-keys"
@@ -32,6 +38,11 @@ enum PortalRefMap {
         case ("product-catalog-module", "variantId"): return "product-variants"
         case ("seller-management-module", "sellerId"): return "sellers"
         case ("seller-management-module", "sellerTierId"): return "seller-tiers"
+        case ("sms-module", "campaignId"): return "campaigns"
+        case ("sms-module", "messageId"): return "messages"
+        case ("sms-module", "otpMessageId"): return "otp-messages"
+        case ("sms-module", "senderId"): return "senders"
+        case ("sms-module", "templateName"): return "message-templates"
         default: return nil
         }
     }

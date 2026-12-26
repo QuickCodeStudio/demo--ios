@@ -105,7 +105,7 @@ struct OrderManagementModuleReturnRequestsListView: View {
     }
 
     private func rowCard(_ row: GatewayRow) -> some View {
-        RecordListRow(row: row)
+        ProductCardLabel(imageURL: row.image, title: row.title, price: row.subtitle)
     }
 
     private var listSafeRailActions: [PortalSafeRail.Action] {
@@ -140,7 +140,7 @@ struct OrderManagementModuleReturnRequestsListView: View {
                     keys: [item.id.map { String($0) } ?? ""],
                     title: item.status.map { String($0.value1.rawValue) } ?? "",
                     subtitle: item.requestedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "",
-                    image: nil,
+                    image: remoteMediaURL(item.evidencePhoto ?? ""),
                     fields: [
                     PortalValue(id: "id", label: "Id", text: item.id.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
                     PortalValue(id: "orderId", label: "Order Id", text: item.orderId.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
@@ -148,7 +148,10 @@ struct OrderManagementModuleReturnRequestsListView: View {
                     PortalValue(id: "reason", label: "Reason", text: item.reason ?? "", kind: .long),
                     PortalValue(id: "status", label: "Status", text: item.status.map { String($0.value1.rawValue) } ?? "", kind: .text),
                     PortalValue(id: "requestedDate", label: "Requested Date", text: item.requestedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
-                    PortalValue(id: "updatedDate", label: "Updated Date", text: item.updatedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date, quiet: true)
+                    PortalValue(id: "updatedDate", label: "Updated Date", text: item.updatedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date, quiet: true),
+                    PortalValue(id: "evidencePhoto", label: "Evidence Photo", text: item.evidencePhoto ?? "", kind: .image),
+                    PortalValue(id: "signature", label: "Signature", text: item.signature ?? "", kind: .text),
+                    PortalValue(id: "voiceNote", label: "Voice Note", text: item.voiceNote ?? "", kind: .long)
                     ]
                 )
             }

@@ -24,6 +24,7 @@ struct ShellPage: Identifiable, Hashable {
     var permissionKey: String? = nil
     /// Analysis application that owns this page. Empty pages stay visible in every group.
     var application: String = ""
+    var roles: [String] = []
 }
 
 struct UserAvatar: View {
@@ -514,6 +515,38 @@ private func canSwitchApplication(_ session: SessionStore) -> Bool {
     AppShellContent.combinesApplications && !session.isGuest && session.applicationGroups.count > 1
 }
 
+/// Fitted height for the settings sheet. Mirrors the rows `SettingsSheet` actually
+/// renders, so the sheet opens at its content instead of `.large` with empty space.
+@MainActor
+func settingsSheetHeight(session: SessionStore) -> CGFloat {
+    var rows = 0
+    if session.access == .password, !session.isGuest {
+        if QcApprovalRoles.groups.contains(where: { $0.caseInsensitiveCompare(session.permissionGroup) == .orderedSame }) {
+            rows += 1
+        }
+        rows += 1
+    }
+    if session.access == .apiKey {
+        rows += 1
+    }
+    if session.isGuest {
+        if AppShellContent.loadsRemoteMenus || AppShellContent.combinesApplications {
+            rows += 1
+        }
+    } else {
+        rows += 1
+    }
+    // Navigation bar (48) + vertical padding (48) + header row (48) + slack for
+    // text scaling and the home indicator zone (24).
+    var height: CGFloat = 168
+    if !currentApplicationName(session).isEmpty {
+        height += 18 + 58
+    }
+    height += 18
+    height += CGFloat(rows) * 53 + CGFloat(max(rows - 1, 0)) * 8
+    return height
+}
+
 struct SettingsSheet: View {
     @Environment(SessionStore.self) private var session
     @Environment(\.colorScheme) private var colorScheme
@@ -570,6 +603,12 @@ struct SettingsSheet: View {
 
                 VStack(spacing: 8) {
                     if session.access == .password, !session.isGuest {
+                        if QcApprovalRoles.groups.contains(where: { $0.caseInsensitiveCompare(session.permissionGroup) == .orderedSame }) {
+                            NavigationLink { QcApprovalInbox() } label: {
+                                settingsRow(title: "Approvals", symbol: "checkmark.seal")
+                            }
+                            .buttonStyle(.plain)
+                        }
                         NavigationLink {
                             ChangePasswordView()
                         } label: {
@@ -624,6 +663,9 @@ struct SettingsSheet: View {
         }
         .presentationBackground {
             SettingsGlass()
+        }
+        .task {
+            await session.refreshMembershipsIfStale()
         }
     }
 

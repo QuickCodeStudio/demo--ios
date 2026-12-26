@@ -1,6 +1,9 @@
 import SwiftUI
 import UIKit
 
+/// Product shell layout numbers. Canonical source:
+/// `contracts/product-shell/shell-contract.json` (assert: `node scripts/assert-shell-contract.mjs`).
+/// Same file feeds Studio Try and (soon) Android — do not fork values per platform.
 enum ShellMetrics {
     static let cardRadius: CGFloat = 22
     static let panelRadius: CGFloat = 26

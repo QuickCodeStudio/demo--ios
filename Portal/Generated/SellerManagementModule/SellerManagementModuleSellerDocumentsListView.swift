@@ -105,7 +105,7 @@ struct SellerManagementModuleSellerDocumentsListView: View {
     }
 
     private func rowCard(_ row: GatewayRow) -> some View {
-        RecordListRow(row: row)
+        ProductCardLabel(imageURL: row.image, title: row.title, price: row.subtitle)
     }
 
     private var listSafeRailActions: [PortalSafeRail.Action] {
@@ -140,7 +140,7 @@ struct SellerManagementModuleSellerDocumentsListView: View {
                     keys: [item.id.map { String($0) } ?? ""],
                     title: item.documentType.map { String($0.value1.rawValue) } ?? "",
                     subtitle: item.status.map { String($0.value1.rawValue) } ?? "",
-                    image: nil,
+                    image: remoteMediaURL(item.docPhoto ?? ""),
                     fields: [
                     PortalValue(id: "id", label: "Id", text: item.id.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
                     PortalValue(id: "sellerId", label: "Seller Id", text: item.sellerId.map { PortalNumber.integer($0) } ?? "", kind: .integer, quiet: true),
@@ -149,7 +149,9 @@ struct SellerManagementModuleSellerDocumentsListView: View {
                     PortalValue(id: "status", label: "Status", text: item.status.map { String($0.value1.rawValue) } ?? "", kind: .text),
                     PortalValue(id: "uploadedDate", label: "Uploaded Date", text: item.uploadedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
                     PortalValue(id: "reviewedDate", label: "Reviewed Date", text: item.reviewedDate.map { $0.formatted(date: .abbreviated, time: .shortened) } ?? "", kind: .date),
-                    PortalValue(id: "rejectionReason", label: "Rejection Reason", text: item.rejectionReason ?? "", kind: .long)
+                    PortalValue(id: "rejectionReason", label: "Rejection Reason", text: item.rejectionReason ?? "", kind: .long),
+                    PortalValue(id: "reviewerSign", label: "Reviewer Sign", text: item.reviewerSign ?? "", kind: .text),
+                    PortalValue(id: "docPhoto", label: "Doc Photo", text: item.docPhoto ?? "", kind: .image)
                     ]
                 )
             }

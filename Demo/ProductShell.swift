@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Product / Demo target: analysis (or curated) screens in the shared portal shell.
+/// Product / Demo target: analysis screens in the shared portal shell.
 enum AppShellContent {
     static let loadsRemoteMenus = false
     static let combinesApplications = true
@@ -20,19 +20,145 @@ enum AppShellContent {
 
     @ViewBuilder
     static func resourcePage(module: String, model: String, title: String) -> some View {
-        if let screen = ShellCatalog.screen(module: module, model: model, title: title) {
-            AnalysisScreenView(screen: screen)
-        } else {
-            ContentUnavailableView("Screen unavailable", systemImage: "rectangle.dashed", description: Text(title))
+        switch title {
+        case "Shop", "ShopHome":
+            ShopHomeView(keys: [])
+        case "Products", "ProductBrowse":
+            ProductBrowseView(keys: [])
+        case "Product", "ProductDetail":
+            ProductDetailView(keys: [])
+        case "Seller products", "SellerProducts":
+            SellerProductsView(keys: [])
+        case "Product approval", "ProductApproval":
+            ProductApprovalView(keys: [])
+        case "Brands", "BrandBrowse":
+            BrandBrowseView(keys: [])
+        case "Categories", "CategoryBrowse":
+            CategoryBrowseView(keys: [])
+        case "Sellers", "SellerQueue":
+            SellerQueueView(keys: [])
+        case "Store", "StoreProfile":
+            StoreProfileView(keys: [])
+        case "Find stores", "StoreLocator":
+            StoreLocatorView(keys: [])
+        case "Seller documents", "SellerDocumentReview":
+            SellerDocumentReviewView(keys: [])
+        case "Bank accounts", "BankAccounts":
+            BankAccountsView(keys: [])
+        case "My orders", "MyOrders":
+            MyOrdersView(keys: [])
+        case "All orders", "AllOrders":
+            AllOrdersView(keys: [])
+        case "Seller orders", "SellerOrders":
+            SellerOrdersView(keys: [])
+        case "Order", "OrderDetail":
+            OrderDetailView(keys: [])
+        case "Checkout", "CheckoutShipping":
+            CheckoutShippingView(keys: [])
+        case "Shipment", "ShipmentDetail":
+            ShipmentDetailView(keys: [])
+        case "Returns", "ReturnQueue":
+            ReturnQueueView(keys: [])
+        case "Return request form", "ReturnForm":
+            ReturnFormView(keys: [])
+        case "My requests", "MyReturns":
+            MyReturnsView(keys: [])
+        case "Return request detail", "ReturnReview":
+            ReturnReviewView(keys: [])
+        case "Commission models", "CommissionModels":
+            CommissionModelsView(keys: [])
+        case "Commission rules", "CommissionRulesDetail":
+            CommissionRulesDetailView(keys: [])
+        case "Seller commission", "SellerCommissionDetail":
+            SellerCommissionDetailView(keys: [])
+        case "Campaigns", "CampaignList":
+            CampaignListView(keys: [])
+        case "Payouts", "SellerPayouts":
+            SellerPayoutsView(keys: [])
+        case "Commission entries", "CommissionEntries":
+            CommissionEntriesView(keys: [])
+        case "Ledger", "LedgerList":
+            LedgerListView(keys: [])
+        case "Payout periods", "PayoutPeriods":
+            PayoutPeriodsView(keys: [])
+        default:
+            if let screen = ShellCatalog.screen(module: module, model: model, title: title) {
+                AnalysisScreenView(screen: screen)
+            } else {
+                ContentUnavailableView("Screen unavailable", systemImage: "rectangle.dashed", description: Text(title))
+            }
         }
     }
 
     @ViewBuilder
     static func routedPage(_ route: QcScreenRoute) -> some View {
-        if let screen = ShellCatalog.screen(id: route.name) {
-            AnalysisScreenView(screen: screen, keys: route.keys)
-        } else {
-            ContentUnavailableView("Screen unavailable", systemImage: "rectangle.dashed", description: Text(route.name))
+        switch route.name {
+        case "ShopHome", "Shop":
+            ShopHomeView(keys: route.keys)
+        case "ProductBrowse", "Products":
+            ProductBrowseView(keys: route.keys)
+        case "ProductDetail", "Product":
+            ProductDetailView(keys: route.keys)
+        case "SellerProducts", "Seller products":
+            SellerProductsView(keys: route.keys)
+        case "ProductApproval", "Product approval":
+            ProductApprovalView(keys: route.keys)
+        case "BrandBrowse", "Brands":
+            BrandBrowseView(keys: route.keys)
+        case "CategoryBrowse", "Categories":
+            CategoryBrowseView(keys: route.keys)
+        case "SellerQueue", "Sellers":
+            SellerQueueView(keys: route.keys)
+        case "StoreProfile", "Store":
+            StoreProfileView(keys: route.keys)
+        case "StoreLocator", "Find stores":
+            StoreLocatorView(keys: route.keys)
+        case "SellerDocumentReview", "Seller documents":
+            SellerDocumentReviewView(keys: route.keys)
+        case "BankAccounts", "Bank accounts":
+            BankAccountsView(keys: route.keys)
+        case "MyOrders", "My orders":
+            MyOrdersView(keys: route.keys)
+        case "AllOrders", "All orders":
+            AllOrdersView(keys: route.keys)
+        case "SellerOrders", "Seller orders":
+            SellerOrdersView(keys: route.keys)
+        case "OrderDetail", "Order":
+            OrderDetailView(keys: route.keys)
+        case "CheckoutShipping", "Checkout":
+            CheckoutShippingView(keys: route.keys)
+        case "ShipmentDetail", "Shipment":
+            ShipmentDetailView(keys: route.keys)
+        case "ReturnQueue", "Returns":
+            ReturnQueueView(keys: route.keys)
+        case "ReturnForm", "Return request form":
+            ReturnFormView(keys: route.keys)
+        case "MyReturns", "My requests":
+            MyReturnsView(keys: route.keys)
+        case "ReturnReview", "Return request detail":
+            ReturnReviewView(keys: route.keys)
+        case "CommissionModels", "Commission models":
+            CommissionModelsView(keys: route.keys)
+        case "CommissionRulesDetail", "Commission rules":
+            CommissionRulesDetailView(keys: route.keys)
+        case "SellerCommissionDetail", "Seller commission":
+            SellerCommissionDetailView(keys: route.keys)
+        case "CampaignList", "Campaigns":
+            CampaignListView(keys: route.keys)
+        case "SellerPayouts", "Payouts":
+            SellerPayoutsView(keys: route.keys)
+        case "CommissionEntries", "Commission entries":
+            CommissionEntriesView(keys: route.keys)
+        case "LedgerList", "Ledger":
+            LedgerListView(keys: route.keys)
+        case "PayoutPeriods", "Payout periods":
+            PayoutPeriodsView(keys: route.keys)
+        default:
+            if let screen = ShellCatalog.screen(id: route.name) {
+                AnalysisScreenView(screen: screen, keys: route.keys)
+            } else {
+                ContentUnavailableView("Screen unavailable", systemImage: "rectangle.dashed", description: Text(route.name))
+            }
         }
     }
 
@@ -75,13 +201,19 @@ struct ProductHomeView: View {
                         Text(greeting)
                             .font(.title2.weight(.semibold))
                             .foregroundStyle(Brand.text(colorScheme))
-                        Text("Browse catalog items and open the screens you need.")
-                            .font(.subheadline)
-                            .foregroundStyle(Brand.muted(colorScheme))
+                        if session.isGuest {
+                            Button {
+                                session.promptSignIn()
+                            } label: {
+                                Label("Sign in", systemImage: "person.crop.circle")
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.large)
+                        }
                     }
 
                     if destinations.isEmpty {
-                        Text("No screens are available yet.")
+                        Text(session.isGuest ? "Sign in to open your workspace." : "No screens are assigned to this role.")
                             .font(.subheadline)
                             .foregroundStyle(Brand.muted(colorScheme))
                             .padding(.vertical, 24)
